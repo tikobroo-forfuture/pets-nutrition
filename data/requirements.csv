@@ -1,0 +1,596 @@
+standard,species,life_stage,nutrient,unit,basis,min,max,max_type,note,verified
+FEDIAF2025,dog,adult_mer95,protein,g,per_1000_kcal_ME,52.1,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,protein,g,per_1000_kcal_ME,45.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,protein,g,per_1000_kcal_ME,62.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,protein,g,per_1000_kcal_ME,50.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,arginine,g,per_1000_kcal_ME,1.51,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,arginine,g,per_1000_kcal_ME,1.3,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,arginine,g,per_1000_kcal_ME,2.04,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,arginine,g,per_1000_kcal_ME,1.84,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,histidine,g,per_1000_kcal_ME,0.67,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,histidine,g,per_1000_kcal_ME,0.58,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,histidine,g,per_1000_kcal_ME,0.98,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,histidine,g,per_1000_kcal_ME,0.63,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,isoleucine,g,per_1000_kcal_ME,1.33,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,isoleucine,g,per_1000_kcal_ME,1.15,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,isoleucine,g,per_1000_kcal_ME,1.63,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,isoleucine,g,per_1000_kcal_ME,1.25,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,leucine,g,per_1000_kcal_ME,2.37,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,leucine,g,per_1000_kcal_ME,2.05,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,leucine,g,per_1000_kcal_ME,3.23,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,leucine,g,per_1000_kcal_ME,2.0,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,lysine,g,per_1000_kcal_ME,1.22,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,lysine,g,per_1000_kcal_ME,1.05,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,lysine,g,per_1000_kcal_ME,2.2,7.0,N,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,lysine,g,per_1000_kcal_ME,1.75,7.0,N,max 7.00 (N) stated for growth,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,methionine,g,per_1000_kcal_ME,1.16,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,methionine,g,per_1000_kcal_ME,1.0,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,methionine,g,per_1000_kcal_ME,0.88,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,methionine,g,per_1000_kcal_ME,0.65,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,met_cys,g,per_1000_kcal_ME,2.21,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,met_cys,g,per_1000_kcal_ME,1.91,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,met_cys,g,per_1000_kcal_ME,1.75,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,met_cys,g,per_1000_kcal_ME,1.33,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,phenylalanine,g,per_1000_kcal_ME,1.56,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,phenylalanine,g,per_1000_kcal_ME,1.35,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,phenylalanine,g,per_1000_kcal_ME,1.63,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,phenylalanine,g,per_1000_kcal_ME,1.25,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,phe_tyr,g,per_1000_kcal_ME,2.58,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,phe_tyr,g,per_1000_kcal_ME,2.23,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,phe_tyr,g,per_1000_kcal_ME,3.25,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,phe_tyr,g,per_1000_kcal_ME,2.5,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,threonine,g,per_1000_kcal_ME,1.51,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,threonine,g,per_1000_kcal_ME,1.3,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,threonine,g,per_1000_kcal_ME,2.03,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,threonine,g,per_1000_kcal_ME,1.6,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,tryptophan,g,per_1000_kcal_ME,0.49,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,tryptophan,g,per_1000_kcal_ME,0.43,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,tryptophan,g,per_1000_kcal_ME,0.58,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,tryptophan,g,per_1000_kcal_ME,0.53,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,valine,g,per_1000_kcal_ME,1.71,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,valine,g,per_1000_kcal_ME,1.48,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,valine,g,per_1000_kcal_ME,1.7,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,valine,g,per_1000_kcal_ME,1.4,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,fat,g,per_1000_kcal_ME,13.75,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,fat,g,per_1000_kcal_ME,13.75,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,fat,g,per_1000_kcal_ME,21.25,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,fat,g,per_1000_kcal_ME,21.25,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,linoleic,g,per_1000_kcal_ME,3.82,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,linoleic,g,per_1000_kcal_ME,3.27,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,linoleic,g,per_1000_kcal_ME,3.25,16.25,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,linoleic,g,per_1000_kcal_ME,3.25,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,arachidonic,mg,per_1000_kcal_ME,,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,arachidonic,mg,per_1000_kcal_ME,,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,arachidonic,mg,per_1000_kcal_ME,75.0,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,arachidonic,mg,per_1000_kcal_ME,75.0,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,alpha_linolenic,g,per_1000_kcal_ME,,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,alpha_linolenic,g,per_1000_kcal_ME,,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,alpha_linolenic,g,per_1000_kcal_ME,0.2,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,alpha_linolenic,g,per_1000_kcal_ME,0.2,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,epa_dha,g,per_1000_kcal_ME,,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,epa_dha,g,per_1000_kcal_ME,,,,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,epa_dha,g,per_1000_kcal_ME,0.13,,,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,epa_dha,g,per_1000_kcal_ME,0.13,,,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,calcium,g,per_1000_kcal_ME,1.45,6.25,N,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,calcium,g,per_1000_kcal_ME,1.25,6.25,N,,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,calcium,g,per_1000_kcal_ME,2.5,4.0,N,,check_against_source_pdf
+FEDIAF2025,dog,late_growth,calcium,g,per_1000_kcal_ME,,4.5,N,,check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,phosphorus,g,per_1000_kcal_ME,1.16,4.0,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,phosphorus,g,per_1000_kcal_ME,1.0,4.0,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,phosphorus,g,per_1000_kcal_ME,2.25,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,phosphorus,g,per_1000_kcal_ME,1.75,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,potassium,g,per_1000_kcal_ME,1.45,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,potassium,g,per_1000_kcal_ME,1.25,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,potassium,g,per_1000_kcal_ME,1.1,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,potassium,g,per_1000_kcal_ME,1.1,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,sodium,g,per_1000_kcal_ME,0.29,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,sodium,g,per_1000_kcal_ME,0.25,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,sodium,g,per_1000_kcal_ME,0.55,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,sodium,g,per_1000_kcal_ME,0.55,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,chloride,g,per_1000_kcal_ME,0.43,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,chloride,g,per_1000_kcal_ME,0.38,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,chloride,g,per_1000_kcal_ME,0.83,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,chloride,g,per_1000_kcal_ME,0.83,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,magnesium,g,per_1000_kcal_ME,0.2,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,magnesium,g,per_1000_kcal_ME,0.18,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,magnesium,g,per_1000_kcal_ME,0.1,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,magnesium,g,per_1000_kcal_ME,0.1,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,copper,mg,per_1000_kcal_ME,2.08,7.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,copper,mg,per_1000_kcal_ME,1.8,7.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,copper,mg,per_1000_kcal_ME,2.75,7.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,copper,mg,per_1000_kcal_ME,2.75,7.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,iodine,mg,per_1000_kcal_ME,0.3,2.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,iodine,mg,per_1000_kcal_ME,0.26,2.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_within_rounding
+FEDIAF2025,dog,early_growth_reproduction,iodine,mg,per_1000_kcal_ME,0.38,2.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,iodine,mg,per_1000_kcal_ME,0.38,2.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,iron,mg,per_1000_kcal_ME,10.4,170.45,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,iron,mg,per_1000_kcal_ME,9.0,170.45,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,iron,mg,per_1000_kcal_ME,22.0,170.45,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,iron,mg,per_1000_kcal_ME,22.0,170.45,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,manganese,mg,per_1000_kcal_ME,1.67,42.5,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,manganese,mg,per_1000_kcal_ME,1.44,42.5,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,manganese,mg,per_1000_kcal_ME,1.4,42.5,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,manganese,mg,per_1000_kcal_ME,1.4,42.5,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,selenium_wet,ug,per_1000_kcal_ME,67.5,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,selenium_wet,ug,per_1000_kcal_ME,57.5,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,selenium_wet,ug,per_1000_kcal_ME,100.0,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,selenium_wet,ug,per_1000_kcal_ME,100.0,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,selenium_dry,ug,per_1000_kcal_ME,55.0,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,selenium_dry,ug,per_1000_kcal_ME,45.0,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,selenium_dry,ug,per_1000_kcal_ME,100.0,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,selenium_dry,ug,per_1000_kcal_ME,100.0,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,zinc,mg,per_1000_kcal_ME,20.8,56.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,zinc,mg,per_1000_kcal_ME,18.0,56.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,zinc,mg,per_1000_kcal_ME,25.0,56.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,zinc,mg,per_1000_kcal_ME,25.0,56.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,vit_a,IU,per_1000_kcal_ME,1754,100000,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,vit_a,IU,per_1000_kcal_ME,1515,100000,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,vit_a,IU,per_1000_kcal_ME,1250,100000,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,vit_a,IU,per_1000_kcal_ME,1250,100000,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,vit_d,IU,per_1000_kcal_ME,159.0,567.5,L,EU legal max 227 IU/100 g DM (=567.5/1000 kcal); nutritional max 800 (N),crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,vit_d,IU,per_1000_kcal_ME,138.0,567.5,L,EU legal max 227 IU/100 g DM (=567.5/1000 kcal); nutritional max 800 (N),crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,vit_d,IU,per_1000_kcal_ME,138.0,567.5,L,EU legal max 227 IU/100 g DM (=567.5/1000 kcal); nutritional max 800 (N),crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,vit_d,IU,per_1000_kcal_ME,125.0,567.5,L,EU legal max 227 IU/100 g DM (=567.5/1000 kcal); nutritional max 800 (N),crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,vit_e,IU,per_1000_kcal_ME,10.4,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,vit_e,IU,per_1000_kcal_ME,9.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,vit_e,IU,per_1000_kcal_ME,12.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,vit_e,IU,per_1000_kcal_ME,12.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,thiamine,mg,per_1000_kcal_ME,0.62,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,thiamine,mg,per_1000_kcal_ME,0.54,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,thiamine,mg,per_1000_kcal_ME,0.45,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,thiamine,mg,per_1000_kcal_ME,0.45,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,riboflavin,mg,per_1000_kcal_ME,1.74,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,riboflavin,mg,per_1000_kcal_ME,1.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,riboflavin,mg,per_1000_kcal_ME,1.05,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,riboflavin,mg,per_1000_kcal_ME,1.05,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,pantothenic,mg,per_1000_kcal_ME,4.11,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,pantothenic,mg,per_1000_kcal_ME,3.55,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,pantothenic,mg,per_1000_kcal_ME,3.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,pantothenic,mg,per_1000_kcal_ME,3.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,vit_b6,mg,per_1000_kcal_ME,0.42,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,vit_b6,mg,per_1000_kcal_ME,0.36,,,,crosschecked_within_rounding
+FEDIAF2025,dog,early_growth_reproduction,vit_b6,mg,per_1000_kcal_ME,0.3,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,vit_b6,mg,per_1000_kcal_ME,0.3,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,vit_b12,ug,per_1000_kcal_ME,9.68,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,vit_b12,ug,per_1000_kcal_ME,8.36,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,vit_b12,ug,per_1000_kcal_ME,7.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,vit_b12,ug,per_1000_kcal_ME,7.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,niacin,mg,per_1000_kcal_ME,4.74,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,niacin,mg,per_1000_kcal_ME,4.09,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,niacin,mg,per_1000_kcal_ME,3.4,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,niacin,mg,per_1000_kcal_ME,3.4,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,folic_acid,ug,per_1000_kcal_ME,74.7,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,folic_acid,ug,per_1000_kcal_ME,64.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,folic_acid,ug,per_1000_kcal_ME,54.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,folic_acid,ug,per_1000_kcal_ME,54.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer95,choline,mg,per_1000_kcal_ME,474.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,adult_mer110,choline,mg,per_1000_kcal_ME,409.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,early_growth_reproduction,choline,mg,per_1000_kcal_ME,425.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth,choline,mg,per_1000_kcal_ME,425.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,dog,late_growth_adult_bw_le15kg,calcium,g,per_1000_kcal_ME,2.0,4.5,N,footnote a: whole late growth phase >=14 weeks,check_against_source_pdf
+FEDIAF2025,dog,late_growth_adult_bw_gt15kg,calcium,g,per_1000_kcal_ME,2.5,4.5,N,"footnote b: until about 6 months, then 2.0 g/1000 kcal allowed",check_against_source_pdf
+FEDIAF2025,dog,adult_mer95,ca_p_ratio,ratio,per_1000_kcal_ME,,2.0,N,max Ca:P; footnote b allows 1.8 after about 6 months,check_against_source_pdf
+FEDIAF2025,dog,adult_mer110,ca_p_ratio,ratio,per_1000_kcal_ME,,2.0,N,max Ca:P; footnote b allows 1.8 after about 6 months,check_against_source_pdf
+FEDIAF2025,dog,early_growth_reproduction,ca_p_ratio,ratio,per_1000_kcal_ME,,1.6,N,max Ca:P; footnote b allows 1.8 after about 6 months,check_against_source_pdf
+FEDIAF2025,dog,late_growth_adult_bw_le15kg,ca_p_ratio,ratio,per_1000_kcal_ME,,1.8,N,max Ca:P; footnote b allows 1.8 after about 6 months,check_against_source_pdf
+FEDIAF2025,dog,late_growth_adult_bw_gt15kg,ca_p_ratio,ratio,per_1000_kcal_ME,,1.6,N,max Ca:P; footnote b allows 1.8 after about 6 months,check_against_source_pdf
+FEDIAF2025,cat,adult_mer75,protein,g,per_1000_kcal_ME,83.3,,,,check_against_source_pdf
+FEDIAF2025,cat,adult_mer100,protein,g,per_1000_kcal_ME,62.5,,,,check_against_source_pdf
+FEDIAF2025,cat,adult_mer75,arginine,g,per_1000_kcal_ME,3.3,,,,check_against_source_pdf
+FEDIAF2025,cat,adult_mer100,arginine,g,per_1000_kcal_ME,2.5,,,,check_against_source_pdf
+FEDIAF2025,cat,adult_mer75,histidine,g,per_1000_kcal_ME,0.87,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,histidine,g,per_1000_kcal_ME,0.65,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,histidine,g,per_1000_kcal_ME,0.83,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,isoleucine,g,per_1000_kcal_ME,1.44,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,isoleucine,g,per_1000_kcal_ME,1.08,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,isoleucine,g,per_1000_kcal_ME,1.35,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,leucine,g,per_1000_kcal_ME,3.4,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,leucine,g,per_1000_kcal_ME,2.55,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,leucine,g,per_1000_kcal_ME,3.2,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,lysine,g,per_1000_kcal_ME,1.13,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,lysine,g,per_1000_kcal_ME,0.85,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,lysine,g,per_1000_kcal_ME,2.13,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,methionine,g,per_1000_kcal_ME,0.57,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,methionine,g,per_1000_kcal_ME,0.43,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,methionine,g,per_1000_kcal_ME,1.1,3.25,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,met_cys,g,per_1000_kcal_ME,1.13,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,met_cys,g,per_1000_kcal_ME,0.85,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,met_cys,g,per_1000_kcal_ME,2.2,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,phenylalanine,g,per_1000_kcal_ME,1.33,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,phenylalanine,g,per_1000_kcal_ME,1.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,phenylalanine,g,per_1000_kcal_ME,1.25,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,phe_tyr,g,per_1000_kcal_ME,5.11,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,phe_tyr,g,per_1000_kcal_ME,3.83,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,phe_tyr,g,per_1000_kcal_ME,4.78,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,threonine,g,per_1000_kcal_ME,1.73,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,threonine,g,per_1000_kcal_ME,1.3,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,threonine,g,per_1000_kcal_ME,1.63,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,tryptophan,g,per_1000_kcal_ME,0.44,,,,crosschecked_within_rounding
+FEDIAF2025,cat,adult_mer100,tryptophan,g,per_1000_kcal_ME,0.33,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,tryptophan,g,per_1000_kcal_ME,0.4,4.25,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,valine,g,per_1000_kcal_ME,1.7,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,valine,g,per_1000_kcal_ME,1.28,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,valine,g,per_1000_kcal_ME,1.6,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,taurine_wet,g,per_1000_kcal_ME,0.67,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,taurine_wet,g,per_1000_kcal_ME,0.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,taurine_wet,g,per_1000_kcal_ME,0.63,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,taurine_dry,g,per_1000_kcal_ME,0.33,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,taurine_dry,g,per_1000_kcal_ME,0.25,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,taurine_dry,g,per_1000_kcal_ME,0.25,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,fat,g,per_1000_kcal_ME,22.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,fat,g,per_1000_kcal_ME,22.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,fat,g,per_1000_kcal_ME,22.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,linoleic,g,per_1000_kcal_ME,1.67,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,linoleic,g,per_1000_kcal_ME,1.25,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,linoleic,g,per_1000_kcal_ME,1.38,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,arachidonic,mg,per_1000_kcal_ME,20.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,arachidonic,mg,per_1000_kcal_ME,15.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,arachidonic,mg,per_1000_kcal_ME,50.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,alpha_linolenic,g,per_1000_kcal_ME,,,,,check_against_source_pdf
+FEDIAF2025,cat,adult_mer100,alpha_linolenic,g,per_1000_kcal_ME,,,,,check_against_source_pdf
+FEDIAF2025,cat,growth_reproduction,alpha_linolenic,g,per_1000_kcal_ME,0.05,,,,check_against_source_pdf
+FEDIAF2025,cat,adult_mer75,epa_dha,g,per_1000_kcal_ME,,,,,check_against_source_pdf
+FEDIAF2025,cat,adult_mer100,epa_dha,g,per_1000_kcal_ME,,,,,check_against_source_pdf
+FEDIAF2025,cat,growth_reproduction,epa_dha,g,per_1000_kcal_ME,0.03,,,,check_against_source_pdf
+FEDIAF2025,cat,adult_mer75,calcium,g,per_1000_kcal_ME,1.33,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,calcium,g,per_1000_kcal_ME,1.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,calcium,g,per_1000_kcal_ME,2.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,phosphorus,g,per_1000_kcal_ME,0.85,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,phosphorus,g,per_1000_kcal_ME,0.64,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,phosphorus,g,per_1000_kcal_ME,2.1,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,potassium,g,per_1000_kcal_ME,2.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,potassium,g,per_1000_kcal_ME,1.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,potassium,g,per_1000_kcal_ME,1.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,sodium,g,per_1000_kcal_ME,0.25,,,footnote: up to 3.75 g/1000 kcal considered safe (unclear read),crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,sodium,g,per_1000_kcal_ME,0.19,,,footnote: up to 3.75 g/1000 kcal considered safe (unclear read),crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,sodium,g,per_1000_kcal_ME,0.4,,,footnote: up to 3.75 g/1000 kcal considered safe (unclear read),crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,chloride,g,per_1000_kcal_ME,0.39,,,,crosschecked_within_rounding
+FEDIAF2025,cat,adult_mer100,chloride,g,per_1000_kcal_ME,0.29,,,,crosschecked_within_rounding
+FEDIAF2025,cat,growth_reproduction,chloride,g,per_1000_kcal_ME,0.6,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,magnesium,g,per_1000_kcal_ME,0.13,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,magnesium,g,per_1000_kcal_ME,0.1,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,magnesium,g,per_1000_kcal_ME,0.13,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,copper,mg,per_1000_kcal_ME,1.67,7.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,copper,mg,per_1000_kcal_ME,1.25,7.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,copper,mg,per_1000_kcal_ME,2.5,7.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,iodine,mg,per_1000_kcal_ME,0.43,2.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,iodine,mg,per_1000_kcal_ME,0.33,2.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,iodine,mg,per_1000_kcal_ME,0.45,2.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,iron,mg,per_1000_kcal_ME,26.7,170.45,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,iron,mg,per_1000_kcal_ME,20.0,170.45,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,iron,mg,per_1000_kcal_ME,20.0,170.45,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,manganese,mg,per_1000_kcal_ME,1.67,42.5,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,manganese,mg,per_1000_kcal_ME,1.25,42.5,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,manganese,mg,per_1000_kcal_ME,2.5,42.5,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,selenium_wet,ug,per_1000_kcal_ME,87.5,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,selenium_wet,ug,per_1000_kcal_ME,65.0,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,selenium_wet,ug,per_1000_kcal_ME,75.0,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,selenium_dry,ug,per_1000_kcal_ME,70.0,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,selenium_dry,ug,per_1000_kcal_ME,52.5,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,selenium_dry,ug,per_1000_kcal_ME,75.0,142.0,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5); organic Se max 0.20 mg/kg complete feed at 12% moisture",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,zinc,mg,per_1000_kcal_ME,25.0,56.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,zinc,mg,per_1000_kcal_ME,18.8,56.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,zinc,mg,per_1000_kcal_ME,18.8,56.75,L,"EU legal max (FEDIAF Table III-3a/III-4a, per 100 g DM x2.5)",crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,vit_a,IU,per_1000_kcal_ME,1110,100000,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,vit_a,IU,per_1000_kcal_ME,833.0,100000,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,vit_a,IU,per_1000_kcal_ME,2250,100000,N,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,vit_d,IU,per_1000_kcal_ME,83.3,567.5,L,EU legal max 227 IU/100 g DM (=567.5/1000 kcal); nutritional max 7500 (N),crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,vit_d,IU,per_1000_kcal_ME,62.5,567.5,L,EU legal max 227 IU/100 g DM (=567.5/1000 kcal); nutritional max 7500 (N),crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,vit_d,IU,per_1000_kcal_ME,70.0,567.5,L,EU legal max 227 IU/100 g DM (=567.5/1000 kcal); nutritional max 7500 (N),crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,vit_e,IU,per_1000_kcal_ME,12.7,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,vit_e,IU,per_1000_kcal_ME,9.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,vit_e,IU,per_1000_kcal_ME,9.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,thiamine,mg,per_1000_kcal_ME,1.47,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,thiamine,mg,per_1000_kcal_ME,1.1,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,thiamine,mg,per_1000_kcal_ME,1.4,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,riboflavin,mg,per_1000_kcal_ME,1.05,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,riboflavin,mg,per_1000_kcal_ME,0.8,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,riboflavin,mg,per_1000_kcal_ME,0.8,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,pantothenic,mg,per_1000_kcal_ME,1.92,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,pantothenic,mg,per_1000_kcal_ME,1.44,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,pantothenic,mg,per_1000_kcal_ME,1.43,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,vit_b6,mg,per_1000_kcal_ME,0.83,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,vit_b6,mg,per_1000_kcal_ME,0.63,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,vit_b6,mg,per_1000_kcal_ME,0.63,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,vit_b12,ug,per_1000_kcal_ME,5.87,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,vit_b12,ug,per_1000_kcal_ME,4.4,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,vit_b12,ug,per_1000_kcal_ME,4.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,niacin,mg,per_1000_kcal_ME,10.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,niacin,mg,per_1000_kcal_ME,8.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,niacin,mg,per_1000_kcal_ME,8.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,folic_acid,ug,per_1000_kcal_ME,253.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,folic_acid,ug,per_1000_kcal_ME,188.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,folic_acid,ug,per_1000_kcal_ME,188.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,biotin,ug,per_1000_kcal_ME,20.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,biotin,ug,per_1000_kcal_ME,15.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,biotin,ug,per_1000_kcal_ME,17.5,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer75,choline,mg,per_1000_kcal_ME,800.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,adult_mer100,choline,mg,per_1000_kcal_ME,600.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth_reproduction,choline,mg,per_1000_kcal_ME,600.0,,,,crosschecked_100gDM_x2.5
+FEDIAF2025,cat,growth,protein,g,per_1000_kcal_ME,70.0,,,,check_against_source_pdf
+FEDIAF2025,cat,reproduction,protein,g,per_1000_kcal_ME,75.0,,,,check_against_source_pdf
+FEDIAF2025,cat,growth,arginine,g,per_1000_kcal_ME,2.68,8.75,N,,check_against_source_pdf
+FEDIAF2025,cat,reproduction,arginine,g,per_1000_kcal_ME,2.78,,,,check_against_source_pdf
+FEDIAF2025,cat,reproduction,vit_a,IU,per_1000_kcal_ME,2250,83325,N,,check_against_source_pdf
+FEDIAF2025,cat,adult_mer75,ca_p_ratio,ratio,per_1000_kcal_ME,,2.0,N,,check_against_source_pdf
+FEDIAF2025,cat,adult_mer100,ca_p_ratio,ratio,per_1000_kcal_ME,,2.0,N,,check_against_source_pdf
+FEDIAF2025,cat,growth_reproduction,ca_p_ratio,ratio,per_1000_kcal_ME,,1.5,N,,check_against_source_pdf
+AAFCO2016,dog,growth_reproduction,protein,g,per_1000_kcal_ME,56.3,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,protein,g,per_1000_kcal_ME,45.0,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,arginine,g,per_1000_kcal_ME,2.5,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,arginine,g,per_1000_kcal_ME,1.28,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,histidine,g,per_1000_kcal_ME,1.1,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,histidine,g,per_1000_kcal_ME,0.48,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,isoleucine,g,per_1000_kcal_ME,1.78,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,isoleucine,g,per_1000_kcal_ME,0.95,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,leucine,g,per_1000_kcal_ME,3.23,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,leucine,g,per_1000_kcal_ME,1.7,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,lysine,g,per_1000_kcal_ME,2.25,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,lysine,g,per_1000_kcal_ME,1.58,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,methionine,g,per_1000_kcal_ME,0.88,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,methionine,g,per_1000_kcal_ME,0.83,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,met_cys,g,per_1000_kcal_ME,1.75,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,met_cys,g,per_1000_kcal_ME,1.63,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,phenylalanine,g,per_1000_kcal_ME,2.08,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,phenylalanine,g,per_1000_kcal_ME,1.13,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,phe_tyr,g,per_1000_kcal_ME,3.25,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,phe_tyr,g,per_1000_kcal_ME,1.85,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,threonine,g,per_1000_kcal_ME,2.6,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,threonine,g,per_1000_kcal_ME,1.2,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,tryptophan,g,per_1000_kcal_ME,0.5,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,tryptophan,g,per_1000_kcal_ME,0.4,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,valine,g,per_1000_kcal_ME,1.7,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,valine,g,per_1000_kcal_ME,1.23,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,fat,g,per_1000_kcal_ME,21.3,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,fat,g,per_1000_kcal_ME,13.8,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,linoleic,g,per_1000_kcal_ME,3.3,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,linoleic,g,per_1000_kcal_ME,2.8,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,alpha_linolenic,g,per_1000_kcal_ME,0.2,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,alpha_linolenic,g,per_1000_kcal_ME,,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,epa_dha,g,per_1000_kcal_ME,0.1,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,epa_dha,g,per_1000_kcal_ME,,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,calcium,g,per_1000_kcal_ME,3.0,6.25,AAFCO max,growth max 4.5 g for large-size puppies (adult >=70 lb),read_from_source
+AAFCO2016,dog,adult_maintenance,calcium,g,per_1000_kcal_ME,1.25,6.25,AAFCO max,growth max 4.5 g for large-size puppies (adult >=70 lb),read_from_source
+AAFCO2016,dog,growth_reproduction,phosphorus,g,per_1000_kcal_ME,2.5,4.0,AAFCO max,,read_from_source
+AAFCO2016,dog,adult_maintenance,phosphorus,g,per_1000_kcal_ME,1.0,4.0,AAFCO max,,read_from_source
+AAFCO2016,dog,growth_reproduction,potassium,g,per_1000_kcal_ME,1.5,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,potassium,g,per_1000_kcal_ME,1.5,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,sodium,g,per_1000_kcal_ME,0.8,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,sodium,g,per_1000_kcal_ME,0.2,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,chloride,g,per_1000_kcal_ME,1.1,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,chloride,g,per_1000_kcal_ME,0.3,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,magnesium,g,per_1000_kcal_ME,0.15,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,magnesium,g,per_1000_kcal_ME,0.15,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,iron,mg,per_1000_kcal_ME,22,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,iron,mg,per_1000_kcal_ME,10,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,copper,mg,per_1000_kcal_ME,3.1,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,copper,mg,per_1000_kcal_ME,1.83,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,manganese,mg,per_1000_kcal_ME,1.8,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,manganese,mg,per_1000_kcal_ME,1.25,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,zinc,mg,per_1000_kcal_ME,25,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,zinc,mg,per_1000_kcal_ME,20,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,iodine,mg,per_1000_kcal_ME,0.25,2.75,AAFCO max,,read_from_source
+AAFCO2016,dog,adult_maintenance,iodine,mg,per_1000_kcal_ME,0.25,2.75,AAFCO max,,read_from_source
+AAFCO2016,dog,growth_reproduction,selenium,ug,per_1000_kcal_ME,90,500,AAFCO max,AAFCO lists mg; converted 0.09/0.08/0.5 mg to ug,read_from_source
+AAFCO2016,dog,adult_maintenance,selenium,ug,per_1000_kcal_ME,80,500,AAFCO max,AAFCO lists mg; converted 0.09/0.08/0.5 mg to ug,read_from_source
+AAFCO2016,dog,growth_reproduction,vit_a,IU,per_1000_kcal_ME,1250,62500,AAFCO max,,read_from_source
+AAFCO2016,dog,adult_maintenance,vit_a,IU,per_1000_kcal_ME,1250,62500,AAFCO max,,read_from_source
+AAFCO2016,dog,growth_reproduction,vit_d,IU,per_1000_kcal_ME,125,750,AAFCO max,,read_from_source
+AAFCO2016,dog,adult_maintenance,vit_d,IU,per_1000_kcal_ME,125,750,AAFCO max,,read_from_source
+AAFCO2016,dog,growth_reproduction,vit_e,IU,per_1000_kcal_ME,12.5,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,vit_e,IU,per_1000_kcal_ME,12.5,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,thiamine,mg,per_1000_kcal_ME,0.56,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,thiamine,mg,per_1000_kcal_ME,0.56,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,riboflavin,mg,per_1000_kcal_ME,1.3,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,riboflavin,mg,per_1000_kcal_ME,1.3,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,pantothenic,mg,per_1000_kcal_ME,3.0,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,pantothenic,mg,per_1000_kcal_ME,3.0,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,niacin,mg,per_1000_kcal_ME,3.4,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,niacin,mg,per_1000_kcal_ME,3.4,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,vit_b6,mg,per_1000_kcal_ME,0.38,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,vit_b6,mg,per_1000_kcal_ME,0.38,,,,read_from_source
+AAFCO2016,dog,growth_reproduction,folic_acid,ug,per_1000_kcal_ME,54,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,dog,adult_maintenance,folic_acid,ug,per_1000_kcal_ME,54,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,dog,growth_reproduction,vit_b12,ug,per_1000_kcal_ME,7,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,dog,adult_maintenance,vit_b12,ug,per_1000_kcal_ME,7,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,dog,growth_reproduction,choline,mg,per_1000_kcal_ME,340,,,,read_from_source
+AAFCO2016,dog,adult_maintenance,choline,mg,per_1000_kcal_ME,340,,,,read_from_source
+AAFCO2016,dog,growth_large_breed,calcium,g,per_1000_kcal_ME,3.0,4.5,AAFCO max,adult weight >=70 lb (about 32 kg),read_from_source
+AAFCO2016,dog,growth_reproduction,ca_p_ratio,ratio,per_1000_kcal_ME,1.0,2.0,AAFCO max,Ca:P min 1:1 max 2:1,read_from_source
+AAFCO2016,dog,adult_maintenance,ca_p_ratio,ratio,per_1000_kcal_ME,1.0,2.0,AAFCO max,Ca:P min 1:1 max 2:1,read_from_source
+AAFCO2016,cat,growth_reproduction,protein,g,per_1000_kcal_ME,75,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,protein,g,per_1000_kcal_ME,65,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,arginine,g,per_1000_kcal_ME,3.1,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,arginine,g,per_1000_kcal_ME,2.6,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,histidine,g,per_1000_kcal_ME,0.83,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,histidine,g,per_1000_kcal_ME,0.78,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,isoleucine,g,per_1000_kcal_ME,1.4,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,isoleucine,g,per_1000_kcal_ME,1.3,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,leucine,g,per_1000_kcal_ME,3.2,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,leucine,g,per_1000_kcal_ME,3.1,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,lysine,g,per_1000_kcal_ME,3.0,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,lysine,g,per_1000_kcal_ME,2.08,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,methionine,g,per_1000_kcal_ME,1.55,3.75,AAFCO max,,read_from_source
+AAFCO2016,cat,adult_maintenance,methionine,g,per_1000_kcal_ME,0.5,3.75,AAFCO max,,read_from_source
+AAFCO2016,cat,growth_reproduction,met_cys,g,per_1000_kcal_ME,2.75,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,met_cys,g,per_1000_kcal_ME,1.0,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,phenylalanine,g,per_1000_kcal_ME,1.3,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,phenylalanine,g,per_1000_kcal_ME,1.05,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,phe_tyr,g,per_1000_kcal_ME,4.8,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,phe_tyr,g,per_1000_kcal_ME,3.83,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,threonine,g,per_1000_kcal_ME,1.83,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,threonine,g,per_1000_kcal_ME,1.83,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,tryptophan,g,per_1000_kcal_ME,0.63,4.25,AAFCO max,,read_from_source
+AAFCO2016,cat,adult_maintenance,tryptophan,g,per_1000_kcal_ME,0.4,4.25,AAFCO max,,read_from_source
+AAFCO2016,cat,growth_reproduction,valine,g,per_1000_kcal_ME,1.55,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,valine,g,per_1000_kcal_ME,1.55,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,fat,g,per_1000_kcal_ME,22.5,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,fat,g,per_1000_kcal_ME,22.5,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,linoleic,g,per_1000_kcal_ME,1.4,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,linoleic,g,per_1000_kcal_ME,1.4,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,alpha_linolenic,g,per_1000_kcal_ME,0.05,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,alpha_linolenic,g,per_1000_kcal_ME,,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,arachidonic,mg,per_1000_kcal_ME,50,,,AAFCO lists 0.05 g; converted to mg,read_from_source
+AAFCO2016,cat,adult_maintenance,arachidonic,mg,per_1000_kcal_ME,50,,,AAFCO lists 0.05 g; converted to mg,read_from_source
+AAFCO2016,cat,growth_reproduction,epa_dha,g,per_1000_kcal_ME,0.03,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,epa_dha,g,per_1000_kcal_ME,,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,taurine_dry,g,per_1000_kcal_ME,0.25,,,extruded (dry),read_from_source
+AAFCO2016,cat,adult_maintenance,taurine_dry,g,per_1000_kcal_ME,0.25,,,extruded (dry),read_from_source
+AAFCO2016,cat,growth_reproduction,taurine_wet,g,per_1000_kcal_ME,0.5,,,canned (wet),read_from_source
+AAFCO2016,cat,adult_maintenance,taurine_wet,g,per_1000_kcal_ME,0.5,,,canned (wet),read_from_source
+AAFCO2016,cat,growth_reproduction,calcium,g,per_1000_kcal_ME,2.5,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,calcium,g,per_1000_kcal_ME,1.5,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,phosphorus,g,per_1000_kcal_ME,2.0,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,phosphorus,g,per_1000_kcal_ME,1.25,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,potassium,g,per_1000_kcal_ME,1.5,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,potassium,g,per_1000_kcal_ME,1.5,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,sodium,g,per_1000_kcal_ME,0.5,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,sodium,g,per_1000_kcal_ME,0.5,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,chloride,g,per_1000_kcal_ME,0.75,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,chloride,g,per_1000_kcal_ME,0.75,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,magnesium,g,per_1000_kcal_ME,0.2,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,magnesium,g,per_1000_kcal_ME,0.1,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,iron,mg,per_1000_kcal_ME,20.0,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,iron,mg,per_1000_kcal_ME,20.0,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,copper_extruded,mg,per_1000_kcal_ME,3.75,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,copper_extruded,mg,per_1000_kcal_ME,1.25,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,copper_canned,mg,per_1000_kcal_ME,2.1,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,copper_canned,mg,per_1000_kcal_ME,1.25,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,manganese,mg,per_1000_kcal_ME,1.9,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,manganese,mg,per_1000_kcal_ME,1.9,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,zinc,mg,per_1000_kcal_ME,18.8,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,zinc,mg,per_1000_kcal_ME,18.8,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,iodine,mg,per_1000_kcal_ME,0.45,,,AAFCO cat iodine maximum not captured in this read,read_from_source
+AAFCO2016,cat,adult_maintenance,iodine,mg,per_1000_kcal_ME,0.15,,,AAFCO cat iodine maximum not captured in this read,read_from_source
+AAFCO2016,cat,growth_reproduction,selenium,ug,per_1000_kcal_ME,75,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,cat,adult_maintenance,selenium,ug,per_1000_kcal_ME,75,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,cat,growth_reproduction,vit_a,IU,per_1000_kcal_ME,1667,83325,AAFCO max,,read_from_source
+AAFCO2016,cat,adult_maintenance,vit_a,IU,per_1000_kcal_ME,833,83325,AAFCO max,,read_from_source
+AAFCO2016,cat,growth_reproduction,vit_d,IU,per_1000_kcal_ME,70,7520,AAFCO max,,read_from_source
+AAFCO2016,cat,adult_maintenance,vit_d,IU,per_1000_kcal_ME,70,7520,AAFCO max,,read_from_source
+AAFCO2016,cat,growth_reproduction,vit_e,IU,per_1000_kcal_ME,10,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,vit_e,IU,per_1000_kcal_ME,10,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,vit_k,ug,per_1000_kcal_ME,25,,,AAFCO lists mg; converted to ug; add only if diet >25% fish (DM),read_from_source
+AAFCO2016,cat,adult_maintenance,vit_k,ug,per_1000_kcal_ME,25,,,AAFCO lists mg; converted to ug; add only if diet >25% fish (DM),read_from_source
+AAFCO2016,cat,growth_reproduction,thiamine,mg,per_1000_kcal_ME,1.4,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,thiamine,mg,per_1000_kcal_ME,1.4,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,riboflavin,mg,per_1000_kcal_ME,1.0,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,riboflavin,mg,per_1000_kcal_ME,1.0,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,pantothenic,mg,per_1000_kcal_ME,1.44,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,pantothenic,mg,per_1000_kcal_ME,1.44,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,niacin,mg,per_1000_kcal_ME,15,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,niacin,mg,per_1000_kcal_ME,15,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,vit_b6,mg,per_1000_kcal_ME,1.0,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,vit_b6,mg,per_1000_kcal_ME,1.0,,,,read_from_source
+AAFCO2016,cat,growth_reproduction,folic_acid,ug,per_1000_kcal_ME,200,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,cat,adult_maintenance,folic_acid,ug,per_1000_kcal_ME,200,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,cat,growth_reproduction,biotin,ug,per_1000_kcal_ME,18,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,cat,adult_maintenance,biotin,ug,per_1000_kcal_ME,18,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,cat,growth_reproduction,vit_b12,ug,per_1000_kcal_ME,5,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,cat,adult_maintenance,vit_b12,ug,per_1000_kcal_ME,5,,,AAFCO lists mg; converted to ug,read_from_source
+AAFCO2016,cat,growth_reproduction,choline,mg,per_1000_kcal_ME,600,,,,read_from_source
+AAFCO2016,cat,adult_maintenance,choline,mg,per_1000_kcal_ME,600,,,,read_from_source
+NRC2006,dog,adult_maintenance_RA,protein,g,per_1000_kcal_ME,25,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,fat,g,per_1000_kcal_ME,13.8,82.5,SUL,fat 13.8 is the page's minimum,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,arginine,g,per_1000_kcal_ME,0.88,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,histidine,g,per_1000_kcal_ME,0.48,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,isoleucine,g,per_1000_kcal_ME,0.95,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,leucine,g,per_1000_kcal_ME,1.7,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,lysine,g,per_1000_kcal_ME,0.88,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,methionine,g,per_1000_kcal_ME,0.83,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,met_cys,g,per_1000_kcal_ME,1.63,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,phenylalanine,g,per_1000_kcal_ME,1.13,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,phe_tyr,g,per_1000_kcal_ME,1.85,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,threonine,g,per_1000_kcal_ME,1.08,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,tryptophan,g,per_1000_kcal_ME,0.35,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,valine,g,per_1000_kcal_ME,1.23,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,linoleic,g,per_1000_kcal_ME,2.8,16.3,SUL,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,alpha_linolenic,g,per_1000_kcal_ME,0.11,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,epa_dha,g,per_1000_kcal_ME,0.11,2.8,SUL,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,calcium,g,per_1000_kcal_ME,1.0,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,phosphorus,g,per_1000_kcal_ME,0.75,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,magnesium,g,per_1000_kcal_ME,0.15,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,potassium,g,per_1000_kcal_ME,1.0,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,sodium,g,per_1000_kcal_ME,0.2,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,chloride,g,per_1000_kcal_ME,0.3,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,iron,mg,per_1000_kcal_ME,7.5,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,copper,mg,per_1000_kcal_ME,1.5,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,zinc,mg,per_1000_kcal_ME,15,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,manganese,mg,per_1000_kcal_ME,1.2,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,selenium,ug,per_1000_kcal_ME,87.5,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,iodine,mg,per_1000_kcal_ME,0.22,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,thiamine,mg,per_1000_kcal_ME,0.56,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,riboflavin,mg,per_1000_kcal_ME,1.3,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,niacin,mg,per_1000_kcal_ME,4.25,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,pantothenic,mg,per_1000_kcal_ME,3.75,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,vit_b6,mg,per_1000_kcal_ME,0.375,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,folic_acid,ug,per_1000_kcal_ME,67.5,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,vit_b12,ug,per_1000_kcal_ME,8.75,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,choline,mg,per_1000_kcal_ME,425,,,,secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,vit_a,IU,per_1000_kcal_ME,,,,"RA 379 ug RE, SUL 16000 ug RE per 1000 kcal (page units RE); convert 1 IU = 0.3 ug retinol is unverified",secondary_source_unodogs
+NRC2006,dog,adult_maintenance_RA,vit_d,IU,per_1000_kcal_ME,136,800,SUL,page gives 3.4 ug RA and 20 ug SUL; converted at 40 IU/ug (conversion not checked against a source),secondary_source_unodogs
+NRC2006,dog,growth_4_14wk_RA,protein,g,per_1000_kcal_ME,56.3,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,fat,g,per_1000_kcal_ME,21.3,82.5,SUL,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,arginine,g,per_1000_kcal_ME,1.98,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,histidine,g,per_1000_kcal_ME,0.98,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,isoleucine,g,per_1000_kcal_ME,1.63,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,leucine,g,per_1000_kcal_ME,3.22,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,lysine,g,per_1000_kcal_ME,2.2,5,SUL,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,methionine,g,per_1000_kcal_ME,0.88,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,met_cys,g,per_1000_kcal_ME,1.75,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,phenylalanine,g,per_1000_kcal_ME,1.63,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,phe_tyr,g,per_1000_kcal_ME,3.25,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,threonine,g,per_1000_kcal_ME,2.03,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,tryptophan,g,per_1000_kcal_ME,0.58,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,valine,g,per_1000_kcal_ME,1.7,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,linoleic,g,per_1000_kcal_ME,3.3,16.3,SUL,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,alpha_linolenic,g,per_1000_kcal_ME,0.2,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,arachidonic,mg,per_1000_kcal_ME,80,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,epa_dha,g,per_1000_kcal_ME,0.13,2.8,SUL,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,calcium,g,per_1000_kcal_ME,3.0,4.5,SUL,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,phosphorus,g,per_1000_kcal_ME,2.5,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,magnesium,g,per_1000_kcal_ME,0.1,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,sodium,g,per_1000_kcal_ME,0.55,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,potassium,g,per_1000_kcal_ME,1.1,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,chloride,g,per_1000_kcal_ME,0.72,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,iron,mg,per_1000_kcal_ME,22,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,copper,mg,per_1000_kcal_ME,2.7,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,zinc,mg,per_1000_kcal_ME,25,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,manganese,mg,per_1000_kcal_ME,1.4,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,selenium,ug,per_1000_kcal_ME,87.5,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,iodine,mg,per_1000_kcal_ME,0.22,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,thiamine,mg,per_1000_kcal_ME,0.34,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,riboflavin,mg,per_1000_kcal_ME,1.32,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,vit_b6,mg,per_1000_kcal_ME,0.375,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,niacin,mg,per_1000_kcal_ME,4.25,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,pantothenic,mg,per_1000_kcal_ME,3.75,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,vit_b12,ug,per_1000_kcal_ME,8.75,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,folic_acid,ug,per_1000_kcal_ME,68,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,choline,mg,per_1000_kcal_ME,425,,,NRC Table 15-3 as quoted,secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,vit_a,IU,per_1000_kcal_ME,,,,"RA 379 ug retinol, SUL 3750 ug per 1000 kcal",secondary_source_rawpawiq
+NRC2006,dog,growth_4_14wk_RA,vit_d,IU,per_1000_kcal_ME,136,800,SUL,"3.4 ug RA, 20 ug SUL converted at 40 IU/ug (conversion unverified)",secondary_source_rawpawiq
+NRC2006,cat,adult_maintenance_RA,protein,g,per_1000_kcal_ME,50.0,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,fat,g,per_1000_kcal_ME,22.0,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,calcium,g,per_1000_kcal_ME,0.72,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,phosphorus,g,per_1000_kcal_ME,0.64,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,magnesium,g,per_1000_kcal_ME,0.1,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,sodium,g,per_1000_kcal_ME,0.168,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,potassium,g,per_1000_kcal_ME,1.32,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,chloride,g,per_1000_kcal_ME,0.24,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,iron,mg,per_1000_kcal_ME,20,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,copper,mg,per_1000_kcal_ME,1.2,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,zinc,mg,per_1000_kcal_ME,18.4,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,manganese,mg,per_1000_kcal_ME,1.2,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,selenium,ug,per_1000_kcal_ME,76,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,iodine,mg,per_1000_kcal_ME,0.352,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,thiamine,mg,per_1000_kcal_ME,1.32,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,riboflavin,mg,per_1000_kcal_ME,1.08,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,vit_b6,mg,per_1000_kcal_ME,0.64,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,niacin,mg,per_1000_kcal_ME,10.0,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,pantothenic,mg,per_1000_kcal_ME,1.6,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,vit_b12,ug,per_1000_kcal_ME,5.6,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,folic_acid,ug,per_1000_kcal_ME,188,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,vit_k,ug,per_1000_kcal_ME,328,,,NRC 2006 owner booklet daily value for 250 kcal cat x4; booklet rounds values,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,vit_a,IU,per_1000_kcal_ME,,,,booklet: 63 ug/day = 252 ug retinol per 1000 kcal,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,vit_d,IU,per_1000_kcal_ME,,,,booklet: 0.4 ug/day = 1.6 ug per 1000 kcal,official_booklet_x4
+NRC2006,cat,adult_maintenance_RA,vit_e,IU,per_1000_kcal_ME,,,,booklet: 2.5 mg/day = 10 mg alpha-tocopherol per 1000 kcal,official_booklet_x4

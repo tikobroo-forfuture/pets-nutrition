@@ -1,0 +1,240 @@
+{
+ "recipe": [
+  {
+   "food": "ข้าวสวย (ข้าวขาวเมล็ดกลาง เสริมวิตามิน หุงสุก)",
+   "g": 100
+  },
+  {
+   "food": "แครอทดิบ",
+   "g": 50
+  },
+  {
+   "food": "มันฝรั่งต้ม ไม่มีเปลือก ไม่ใส่เกลือ",
+   "g": 50
+  }
+ ],
+ "energy_by_food": [
+  {
+   "food": "ข้าวสวย (ข้าวขาวเมล็ดกลาง เสริมวิตามิน หุงสุก)",
+   "grams": 100,
+   "kcal_usda_atwater": 130.0,
+   "kcal_ME_modified_atwater": 109.2,
+   "kcal_ME_nrc_dog": 116.8,
+   "crude_fibre_pct_DM_proxy": 1.0
+  },
+  {
+   "food": "แครอทดิบ",
+   "grams": 50,
+   "kcal_usda_atwater": 20.5,
+   "kcal_ME_modified_atwater": 14.5,
+   "kcal_ME_nrc_dog": 12.9,
+   "crude_fibre_pct_DM_proxy": 23.9
+  },
+  {
+   "food": "มันฝรั่งต้ม ไม่มีเปลือก ไม่ใส่เกลือ",
+   "grams": 50,
+   "kcal_usda_atwater": 43.0,
+   "kcal_ME_modified_atwater": 35.3,
+   "kcal_ME_nrc_dog": 36.1,
+   "crude_fibre_pct_DM_proxy": 8.0
+  }
+ ],
+ "total_kcal_ME_modified_atwater": 158.9,
+ "total_kcal_ME_nrc_dog": 165.8,
+ "total_kcal_usda_atwater": 193.5,
+ "dog": {
+  "bw_kg": 10,
+  "state": "adult_neutered",
+  "rer": 393.6,
+  "mer_factor": 1.6,
+  "mer": 629.8,
+  "pct_of_mer_covered": 25.2
+ },
+ "comparison_vs_FEDIAF_dog_adult_MER110": [
+  {
+   "nutrient": "protein",
+   "unit": "g",
+   "recipe_total": 3.7,
+   "recipe_per_1000kcal": 23.278,
+   "fediaf_adult110_min_per_1000kcal": 45.0,
+   "pct_of_min": 52
+  },
+  {
+   "nutrient": "fat",
+   "unit": "g",
+   "recipe_total": 0.38,
+   "recipe_per_1000kcal": 2.391,
+   "fediaf_adult110_min_per_1000kcal": 13.75,
+   "pct_of_min": 17
+  },
+  {
+   "nutrient": "linoleic",
+   "unit": "g",
+   "recipe_total": 0.112,
+   "recipe_per_1000kcal": 0.705,
+   "fediaf_adult110_min_per_1000kcal": 3.27,
+   "pct_of_min": 22
+  },
+  {
+   "nutrient": "calcium",
+   "unit": "g",
+   "recipe_total": 0.024,
+   "recipe_per_1000kcal": 0.148,
+   "fediaf_adult110_min_per_1000kcal": 1.25,
+   "pct_of_min": 12
+  },
+  {
+   "nutrient": "phosphorus",
+   "unit": "g",
+   "recipe_total": 0.074,
+   "recipe_per_1000kcal": 0.469,
+   "fediaf_adult110_min_per_1000kcal": 1.0,
+   "pct_of_min": 47
+  },
+  {
+   "nutrient": "potassium",
+   "unit": "g",
+   "recipe_total": 0.353,
+   "recipe_per_1000kcal": 2.221,
+   "fediaf_adult110_min_per_1000kcal": 1.25,
+   "pct_of_min": 178
+  },
+  {
+   "nutrient": "sodium",
+   "unit": "g",
+   "recipe_total": 0.037,
+   "recipe_per_1000kcal": 0.233,
+   "fediaf_adult110_min_per_1000kcal": 0.25,
+   "pct_of_min": 93
+  },
+  {
+   "nutrient": "magnesium",
+   "unit": "g",
+   "recipe_total": 0.029,
+   "recipe_per_1000kcal": 0.182,
+   "fediaf_adult110_min_per_1000kcal": 0.18,
+   "pct_of_min": 101
+  },
+  {
+   "nutrient": "iron",
+   "unit": "mg",
+   "recipe_total": 1.795,
+   "recipe_per_1000kcal": 11.293,
+   "fediaf_adult110_min_per_1000kcal": 9.0,
+   "pct_of_min": 125
+  },
+  {
+   "nutrient": "copper",
+   "unit": "mg",
+   "recipe_total": 0.144,
+   "recipe_per_1000kcal": 0.906,
+   "fediaf_adult110_min_per_1000kcal": 1.8,
+   "pct_of_min": 50
+  },
+  {
+   "nutrient": "manganese",
+   "unit": "mg",
+   "recipe_total": 0.518,
+   "recipe_per_1000kcal": 3.262,
+   "fediaf_adult110_min_per_1000kcal": 1.44,
+   "pct_of_min": 227
+  },
+  {
+   "nutrient": "zinc",
+   "unit": "mg",
+   "recipe_total": 0.675,
+   "recipe_per_1000kcal": 4.247,
+   "fediaf_adult110_min_per_1000kcal": 18.0,
+   "pct_of_min": 24
+  },
+  {
+   "nutrient": "selenium",
+   "unit": "ug",
+   "recipe_total": 7.7,
+   "recipe_per_1000kcal": 48.444,
+   "fediaf_adult110_min_per_1000kcal": 45.0,
+   "pct_of_min": 108
+  },
+  {
+   "nutrient": "thiamine",
+   "unit": "mg",
+   "recipe_total": 0.249,
+   "recipe_per_1000kcal": 1.567,
+   "fediaf_adult110_min_per_1000kcal": 0.54,
+   "pct_of_min": 290
+  },
+  {
+   "nutrient": "riboflavin",
+   "unit": "mg",
+   "recipe_total": 0.054,
+   "recipe_per_1000kcal": 0.343,
+   "fediaf_adult110_min_per_1000kcal": 1.5,
+   "pct_of_min": 23
+  },
+  {
+   "nutrient": "niacin",
+   "unit": "mg",
+   "recipe_total": 2.987,
+   "recipe_per_1000kcal": 18.79,
+   "fediaf_adult110_min_per_1000kcal": 4.09,
+   "pct_of_min": 459
+  },
+  {
+   "nutrient": "pantothenic",
+   "unit": "mg",
+   "recipe_total": 0.802,
+   "recipe_per_1000kcal": 5.046,
+   "fediaf_adult110_min_per_1000kcal": 3.55,
+   "pct_of_min": 142
+  },
+  {
+   "nutrient": "vit_b6",
+   "unit": "mg",
+   "recipe_total": 0.254,
+   "recipe_per_1000kcal": 1.595,
+   "fediaf_adult110_min_per_1000kcal": 0.36,
+   "pct_of_min": 443
+  },
+  {
+   "nutrient": "lysine",
+   "unit": "g",
+   "recipe_total": 0.189,
+   "recipe_per_1000kcal": 1.186,
+   "fediaf_adult110_min_per_1000kcal": 1.05,
+   "pct_of_min": 113
+  },
+  {
+   "nutrient": "methionine",
+   "unit": "g",
+   "recipe_total": 0.08,
+   "recipe_per_1000kcal": 0.5,
+   "fediaf_adult110_min_per_1000kcal": 1.0,
+   "pct_of_min": 50
+  },
+  {
+   "nutrient": "met_cys",
+   "unit": "g",
+   "recipe_total": 0.181,
+   "recipe_per_1000kcal": 1.139,
+   "fediaf_adult110_min_per_1000kcal": 1.91,
+   "pct_of_min": 60
+  },
+  {
+   "nutrient": "tryptophan",
+   "unit": "g",
+   "recipe_total": 0.048,
+   "recipe_per_1000kcal": 0.299,
+   "fediaf_adult110_min_per_1000kcal": 0.43,
+   "pct_of_min": 69
+  },
+  {
+   "nutrient": "arginine",
+   "unit": "g",
+   "recipe_total": 0.283,
+   "recipe_per_1000kcal": 1.78,
+   "fediaf_adult110_min_per_1000kcal": 1.3,
+   "pct_of_min": 137
+  }
+ ],
+ "method": "NFE = carbohydrate by difference - total dietary fibre (USDA). Modified Atwater 3.5/8.5/3.5. NRC dog: GE=5.7P+9.4F+4.1(NFE+CF); dig=91.2-1.43*CF%DM; ME=DE-1.04P. Total dietary fibre used as a proxy for crude fibre (overstates CF)."
+}

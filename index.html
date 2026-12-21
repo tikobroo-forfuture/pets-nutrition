@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คำนวณอาหารทำเองสำหรับสุนัขและแมว</title>
+<meta name="claude:search" content="เครื่องคำนวณพลังงานและสารอาหารต่อวันของอาหารทำเองสำหรับสุนัขและแมว เลือกชนิดสัตว์ น้ำหนัก และช่วงวัย แล้วใส่วัตถุดิบเป็นกรัม หน้าเว็บจะรวมพลังงาน โปรตีน ไขมัน แร่ธาตุ วิตามิน และกรดอะมิโน เทียบกับค่ามาตรฐาน FEDIAF, AAFCO หรือ NRC เป็นเปอร์เซ็นต์ พร้อมแถบสีขาด พอ เกิน และเตือนอาหารที่เป็นพิษ คล้ายโปรแกรมคิดสูตรอาหารสัตว์เลี้ยงหรือ diet calculator">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Prompt:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="top-text">
+      <h1>อาหารทำเองมื้อนี้ พอสำหรับน้องไหม</h1>
+      <p>ใส่ชนิดสัตว์ น้ำหนัก และวัตถุดิบเป็นกรัม แล้วดูพลังงานกับสารอาหารเทียบความต้องการต่อวัน</p>
+    </div>
+    <div class="gauge" id="gauge" aria-live="polite"></div>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <div class="col">
+    <section class="card" id="pet">
+      <h2>1. สัตว์เลี้ยง</h2>
+      <div class="seg" role="radiogroup" aria-label="ชนิดสัตว์">
+        <button type="button" class="seg-b" data-sp="dog" role="radio">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14c-4 0-7 5-7 10 0 3 2 4 4 3l3-2v9c0 5 5 8 12 8s12-3 12-8v-9l3 2c2 1 4 0 4-3 0-5-3-10-7-10-3 0-5 2-6 3h-12c-1-1-3-3-6-3z" fill="currentColor"/><circle cx="19" cy="27" r="2" fill="var(--card)"/><circle cx="29" cy="27" r="2" fill="var(--card)"/><ellipse cx="24" cy="33" rx="3" ry="2" fill="var(--card)"/></svg>
+          สุนัข</button>
+        <button type="button" class="seg-b" data-sp="cat" role="radio">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 6l9 9h12l9-9v20c0 9-7 16-15 16S9 35 9 26z" fill="currentColor"/><ellipse cx="18" cy="26" rx="2" ry="3" fill="var(--card)"/><ellipse cx="30" cy="26" rx="2" ry="3" fill="var(--card)"/><path d="M22 32h4l-2 2z" fill="var(--card)"/></svg>
+          แมว</button>
+      </div>
+      <div class="fields">
+        <label>น้ำหนักตอนนี้ (กก.)<input id="bw" type="number" inputmode="decimal" min="0.2" max="100" step="0.1"></label>
+        <label>ช่วงวัยและสภาวะ<select id="state"></select></label>
+        <label class="opt" id="f-age">อายุ (เดือน)<input id="ageMonths" type="number" inputmode="decimal" min="0.5" max="24" step="0.5"></label>
+        <label class="opt" id="f-adult">น้ำหนักตอนโตเต็มที่โดยประมาณ (กก.)<input id="adultBw" type="number" inputmode="decimal" min="0.5" max="100" step="0.5"></label>
+        <label class="opt" id="f-target">น้ำหนักเป้าหมาย (กก.)<input id="targetBw" type="number" inputmode="decimal" min="0.2" max="100" step="0.1"></label>
+        <label>วิธีคิดพลังงาน<select id="method">
+          <option value="factor">RER × ตัวคูณ (AAHA, Merck)</option>
+          <option value="nrc">สูตร NRC 2006</option>
+          <option value="custom">ใส่ kcal ต่อวันเอง</option>
+        </select></label>
+        <label class="opt" id="f-factor">ตัวคูณ<input id="factor" type="number" inputmode="decimal" min="0.5" max="8" step="0.1"><small id="factorHint"></small></label>
+        <label class="opt" id="f-custom">พลังงานที่ต้องการ (kcal/วัน)<input id="customKcal" type="number" inputmode="numeric" min="10" max="10000" step="1"></label>
+        <label class="opt chk" id="f-over"><input id="catOverweight" type="checkbox"> แมวท้วม (BCS มากกว่า 5 จาก 9)</label>
+      </div>
+      <p class="energy-line" id="energyLine"></p>
+    </section>
+
+    <section class="card" id="foods">
+      <h2>2. วัตถุดิบในสูตร</h2>
+      <div class="seg small-seg" role="radiogroup" aria-label="วิธีใส่ปริมาณ">
+        <button type="button" class="seg-b" data-input="grams" role="radio">ใส่เป็นกรัม</button>
+        <button type="button" class="seg-b" data-input="ratio" role="radio">ใส่เป็นอัตราส่วน</button>
+      </div>
+      <p class="small" id="ratioHint" hidden>ใส่สัดส่วนน้ำหนักของแต่ละวัตถุดิบ เช่น ไก่ 2 ข้าว 1 แครอท 1 แอปจะคำนวณว่าต้องให้กี่กรัมต่อวันจึงได้พลังงานพอดีกับที่สัตว์ตัวนี้ต้องการ</p>
+      <div id="items"></div>
+      <div id="portion" hidden></div>
+      <div class="row-btns">
+        <button type="button" id="btnExample" class="ghost">ใส่ตัวอย่าง: ข้าว 100 แครอท 50 มันฝรั่ง 50</button>
+        <button type="button" id="btnScale" class="ghost">ปรับปริมาณให้พลังงานพอดีต่อวัน</button>
+        <button type="button" id="btnClear" class="ghost">ล้างสูตร</button>
+      </div>
+      <h3>เพิ่มวัตถุดิบ</h3>
+      <input id="search" type="search" placeholder="ค้นหา เช่น ไก่ ตับ ข้าว carrot" autocomplete="off" aria-label="ค้นหาวัตถุดิบ">
+      <div class="chips" id="groups"></div>
+      <ul class="pick" id="pick"></ul>
+
+      <details class="mine" id="mineBox">
+        <summary>เพิ่มวัตถุดิบของฉันเอง (ค่าต่อ 100 กรัม)</summary>
+        <p class="small">ใช้ค่าจากฉลาก ตารางอาหาร หรือหน้า USDA ช่องไหนไม่รู้ให้เว้นว่าง แอปจะถือว่าไม่มีข้อมูล ไม่ใช่ศูนย์ ข้อมูลนี้เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+        <form id="mineForm" class="fields mine-f"></form>
+        <div class="row-btns">
+          <button type="button" id="btnMineSave">บันทึกวัตถุดิบ</button>
+          <span class="small" id="mineMsg" role="status"></span>
+        </div>
+        <details class="sub">
+          <summary>ย้ายวัตถุดิบของฉันไปเครื่องอื่น</summary>
+          <p class="small">คัดลอกข้อความนี้ไปวางในช่องเดียวกันบนเครื่องอื่น แล้วกดนำเข้า</p>
+          <textarea id="mineJson" rows="4" spellcheck="false" aria-label="ข้อมูลวัตถุดิบของฉัน"></textarea>
+          <div class="row-btns">
+            <button type="button" id="btnMineCopy" class="ghost">คัดลอก</button>
+            <button type="button" id="btnMineImport" class="ghost">นำเข้า</button>
+            <span class="small" id="mineIo" role="status"></span>
+          </div>
+        </details>
+      </details>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card" id="result">
+      <h2>3. ผลเทียบกับความต้องการ</h2>
+      <div id="warn"></div>
+      <div class="fields two">
+        <label>ค่ามาตรฐาน<select id="standard">
+          <option value="FEDIAF2025">FEDIAF 2025 (ยุโรป)</option>
+          <option value="AAFCO2016">AAFCO (สหรัฐฯ)</option>
+          <option value="NRC2006">NRC 2006 (ค่าแนะนำ)</option>
+        </select></label>
+        <div class="seg small-seg" role="radiogroup" aria-label="วิธีเทียบ">
+          <button type="button" class="seg-b" data-mode="daily" role="radio">เทียบต่อวัน</button>
+          <button type="button" class="seg-b" data-mode="density" role="radio">เทียบความสมดุล</button>
+        </div>
+      </div>
+      <p class="small" id="modeNote"></p>
+      <div id="summary"></div>
+      <div id="table"></div>
+      <div class="row-btns">
+        <button type="button" id="btnCopy" class="ghost">คัดลอกผลเป็นข้อความ</button>
+        <span class="small" id="copyMsg" role="status"></span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="wrap notes">
+  <h2>ข้อควรรู้และที่มาของข้อมูล</h2>
+  <div class="note-grid">
+    <div>
+      <h3>ใช้อย่างไรให้ถูก</h3>
+      <ul>
+        <li>ผลนี้ใช้คัดกรองสูตรเบื้องต้น ไม่แทนการปรึกษาสัตวแพทย์ด้านโภชนาการ โดยเฉพาะสัตว์ป่วย ลูกสัตว์ และแม่ที่ตั้งท้องหรือให้นม</li>
+        <li>ความต้องการพลังงานของแต่ละตัวต่างกันได้ราว 30–50% ให้ชั่งน้ำหนักและดูรูปร่างทุก 2–4 สัปดาห์แล้วปรับ</li>
+        <li>สูตรที่ขาดแร่ธาตุหรือวิตามินหลายตัวมักต้องใช้วิตามินแร่ธาตุรวมสำหรับสัตว์ ไม่ควรแก้ด้วยการเพิ่มวัตถุดิบเดิมอย่างเดียว</li>
+        <li>แมวต้องได้ทอรีน วิตามินเอสำเร็จรูป และกรดอะราคิโดนิกจากอาหาร ชุดข้อมูลวัตถุดิบนี้ยังไม่มีค่าทอรีน แอปจึงตรวจทอรีนไม่ได้</li>
+      </ul>
+    </div>
+    <div>
+      <h3>วิธีคำนวณ</h3>
+      <ul>
+        <li>RER = 70 × น้ำหนัก<sup>0.75</sup> แล้วคูณตัวคูณตามสภาวะ (AAHA 2021, Merck, Pet Nutrition Alliance)</li>
+        <li>พลังงานของวัตถุดิบคิดแบบ modified Atwater: โปรตีน 3.5 ไขมัน 8.5 คาร์โบไฮเดรตที่ไม่รวมใยอาหาร 3.5 kcal ต่อกรัม จึงต่ำกว่าค่าแคลอรี่สำหรับคนบนฉลาก</li>
+        <li>ค่ามาตรฐานเป็นต่อ 1000 kcal ของอาหาร แอปคูณด้วยพลังงานที่สัตว์ต้องการต่อวัน FEDIAF สุนัขโตเลือกคอลัมน์ 95 หรือ 110 kcal/กก.<sup>0.75</sup> ตามพลังงานที่คิดได้ แมวเลือกคอลัมน์ 75 หรือ 100</li>
+        <li>ค่าเกินคิดจากความเข้มข้นต่อ 1000 kcal เทียบค่าสูงสุดของมาตรฐานนั้น</li>
+        <li>วิตามินเอของแมวนับเฉพาะเรตินอล ของสุนัขนับรวมเบตาแคโรทีนตามหน่วย IU ของ USDA วิตามินอีแปลง 1 มก. แอลฟาโทโคฟีรอล = 1.49 IU</li>
+      </ul>
+    </div>
+    <div>
+      <h3>ที่มาของข้อมูล</h3>
+      <ul>
+        <li>ค่ามาตรฐาน: <a href="https://europeanpetfood.org/wp-content/uploads/2025/09/FEDIAF-Nutritional-Guidelines_2025-ONLINE.pdf">FEDIAF Nutritional Guidelines 2025</a>, <a href="https://www.aafco.org/wp-content/uploads/2023/01/MBRC_minutes_Attachment_A.pdf">AAFCO Dog and Cat Food Nutrient Profiles</a> และ NRC 2006 (บางค่ามาจากแหล่งรอง ติดป้ายไว้ในตาราง)</li>
+        <li>วัตถุดิบ: USDA FoodData Central ชุด SR Legacy (ไฟล์ CSV ปี 2018) และตารางองค์ประกอบอาหารญี่ปุ่น ฉบับที่ 8 ส่วนเพิ่มเติมปี 2023 (กระทรวงศึกษาธิการ ญี่ปุ่น, MEXT) ซึ่งเป็นข้อมูลสาธารณะ รายการจากตารางญี่ปุ่นมีค่าไอโอดีนและไบโอตินด้วย แต่ไม่มีโคลีน ค่าวิตามินดีแปลงจากไมโครกรัมด้วย 40 IU ต่อไมโครกรัม ดูรายการทั้งหมดด้านล่าง</li>
+        <li>อาหารที่เป็นพิษ: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4801869/">Cortinovis และ Caloni 2016</a>, <a href="https://www.merckvetmanual.com/special-pet-topics/poisoning/food-hazards">Merck Veterinary Manual</a></li>
+      </ul>
+      <details><summary>รายการวัตถุดิบและแหล่งข้อมูล</summary><div id="srcList"></div></details>
+    </div>
+  </div>
+  <p class="small foot">รุ่น 1.3 · ข้อมูลอ้างอิงรวบรวมเมื่อ 20 ธันวาคม 2569 · ไฟล์ข้อมูลอยู่ใน data.js</p>
+</section>
+
+<div class="dock" id="dock" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+{
+ "as_of": "2026-12-20",
+ "sources": {
+  "CORT2016": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801869/",
+  "MERCK_FH": "https://www.merckvetmanual.com/special-pet-topics/poisoning/food-hazards"
+ },
+ "foods": [
+  {
+   "id": "onion_garlic",
+   "name_th": "หัวหอม กระเทียม ต้นหอม (Allium)",
+   "species": [
+    "dog",
+    "cat"
+   ],
+   "dose": {
+    "cat": "onion about 5 g/kg BW",
+    "dog": "onion 15-30 g/kg BW"
+   },
+   "note": "cooking or drying does not remove toxicity; Akita, Shiba, Jindo more sensitive",
+   "sources": [
+    "CORT2016"
+   ]
+  },
+  {
+   "id": "xylitol",
+   "name_th": "ไซลิทอล",
+   "species": [
+    "dog"
+   ],
+   "dose": {
+    "dog": "hypoglycaemia from 0.03 g/kg; liver failure from 0.5 g/kg"
+   },
+   "sources": [
+    "CORT2016",
+    "MERCK_FH"
+   ]
+  },
+  {
+   "id": "chocolate",
+   "name_th": "ช็อกโกแลต โกโก้",
+   "species": [
+    "dog"
+   ],
+   "dose": {
+    "dog": "theobromine+caffeine: mild ~20 mg/kg, severe 40-50 mg/kg, seizures ~60 mg/kg"
+   },
+   "note": "baking chocolate/cocoa >14 mg theobromine/g, semisweet ~5, milk ~2",
+   "sources": [
+    "CORT2016",
+    "MERCK_FH"
+   ]
+  },
+  {
+   "id": "grapes_raisins",
+   "name_th": "องุ่น ลูกเกด",
+   "species": [
+    "dog"
+   ],
+   "dose": {
+    "dog": "treat any amount as dangerous; raisins 2.8-36.4 g/kg, grapes 19.6-148.4 g/kg reported"
+   },
+   "sources": [
+    "CORT2016",
+    "MERCK_FH"
+   ]
+  },
+  {
+   "id": "macadamia",
+   "name_th": "แมคคาเดเมีย",
+   "species": [
+    "dog"
+   ],
+   "dose": {
+    "dog": "signs from about 0.7 g/kg"
+   },
+   "sources": [
+    "CORT2016",
+    "MERCK_FH"
+   ]
+  },
+  {
+   "id": "alcohol",
+   "name_th": "แอลกอฮอล์",
+   "species": [
+    "dog",
+    "cat"
+   ],
+   "dose": null,
+   "sources": [
+    "CORT2016"
+   ]
+  },
+  {
+   "id": "raw_yeast_dough",
+   "name_th": "แป้งขนมปังดิบที่มียีสต์",
+   "species": [
+    "dog"
+   ],
+   "dose": null,
+   "sources": [
+    "MERCK_FH"
+   ]
+  },
+  {
+   "id": "caffeine",
+   "name_th": "กาแฟ ชา คาเฟอีน",
+   "species": [
+    "dog",
+    "cat"
+   ],
+   "dose": null,
+   "sources": [
+    "CORT2016"
+   ]
+  },
+  {
+   "id": "avocado",
+   "name_th": "อะโวคาโด",
+   "species": [
+    "bird",
+    "rabbit",
+    "horse"
+   ],
+   "dose": null,
+   "note": "Merck lists birds, rabbits, guinea pigs, horses; no dog/cat dose given",
+   "sources": [
+    "MERCK_FH"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+/* UI for the pet nutrition calculator. Data: window.PN_DATA (data.js). Logic: window.PNCalc (calc.js). */
+{
+  const D = window.PN_DATA, C = window.PNCalc;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const UNIT = { g: 'ก.', mg: 'มก.', ug: 'มคก.', IU: 'IU' };
+  const GROUPS = [['all', 'ทั้งหมด'], ['meat', 'เนื้อสัตว์'], ['organ', 'เครื่องใน'], ['fish', 'ปลา'], ['egg', 'ไข่และนม'], ['grain', 'ข้าวและแป้ง'],
+    ['veg', 'ผัก'], ['fruit', 'ผลไม้'], ['oil', 'น้ำมัน'], ['supp', 'แร่ธาตุเสริม'], ['mine', 'ของฉัน'], ['warn', 'ห้ามให้']];
+  const NGROUP = { main: 'โปรตีนและไขมัน', min: 'แร่ธาตุ', vit: 'วิตามิน', aa: 'กรดอะมิโน' };
+  const STATUS = { low: 'ขาด', near: 'เกือบพอ', ok: 'พอ', ok_partial: 'พอ*', over: 'เกิน', nodata: 'ไม่มีข้อมูล', noreq: 'ไม่มีค่ามาตรฐาน' };
+  const VER = { check_against_source_pdf: 'ค่านี้ยังไม่ได้เทียบกับ PDF ต้นฉบับ', secondary_source_unodogs: 'ค่าจากแหล่งรอง ยังไม่ได้ยืนยัน',
+    secondary_source_rawpawiq: 'ค่าจากแหล่งรอง ยังไม่ได้ยืนยัน', official_booklet_x4: 'คิดจากคู่มือเจ้าของแมวของ NRC คูณ 4' };
+  const MAXT = { N: 'สูงสุดทางโภชนาการ', L: 'สูงสุดตามกฎหมาย EU', 'AAFCO max': 'สูงสุดของ AAFCO', SUL: 'ขีดสูงสุดที่ปลอดภัย (NRC)' };
+  const TOXNOTE = { chocolate: 'ช็อกโกแลตทำขนมและผงโกโก้มีธีโอโบรมีนมากกว่า 14 มก./กรัม ช็อกโกแลตกึ่งหวานราว 5 มก./กรัม ช็อกโกแลตนมราว 2 มก./กรัม',
+    onion_garlic: 'สุนัขพันธุ์อาคิตะ ชิบะ และจินโด ไวต่อพิษนี้มากกว่า', grapes_raisins: 'รายงานปริมาณที่เป็นพิษกว้างมาก ลูกเกด 2.8–36.4 กรัม/กก. องุ่น 19.6–148.4 กรัม/กก.' };
+  const STD = { FEDIAF2025: 'FEDIAF 2025', AAFCO2016: 'AAFCO', NRC2006: 'NRC 2006' };
+  const SRC = { usda_fdc: 'USDA FDC', usda_sr28_mirror: 'USDA SR28', usda_sr_legacy: 'USDA SR Legacy', mext2023: 'ตารางอาหารญี่ปุ่น', formula: 'คำนวณจากสูตรเคมี', estimate: 'ค่าประมาณ', mine: 'ของฉัน', none: '' };
+  const MINE_FIELDS = [['name', 'ชื่อวัตถุดิบ', 'text'], ['kcal_me', 'พลังงาน ME (kcal) ถ้ารู้', 'num'], ['protein', 'โปรตีน (ก.)', 'num'], ['fat', 'ไขมัน (ก.)', 'num'],
+    ['carb', 'คาร์โบไฮเดรตรวม (ก.)', 'num'], ['fiber', 'ใยอาหาร (ก.)', 'num'], ['calcium_mg', 'แคลเซียม (มก.)', 'num'], ['phosphorus_mg', 'ฟอสฟอรัส (มก.)', 'num'],
+    ['sodium_mg', 'โซเดียม (มก.)', 'num'], ['potassium_mg', 'โพแทสเซียม (มก.)', 'num'], ['magnesium_mg', 'แมกนีเซียม (มก.)', 'num'], ['iron', 'เหล็ก (มก.)', 'num'],
+    ['zinc', 'สังกะสี (มก.)', 'num'], ['copper', 'ทองแดง (มก.)', 'num'], ['selenium', 'ซีลีเนียม (มคก.)', 'num'], ['vit_a_iu', 'วิตามินเอ (IU)', 'num'],
+    ['vit_d', 'วิตามินดี (IU)', 'num'], ['vit_e_iu', 'วิตามินอี (IU)', 'num'], ['taurine', 'ทอรีน (ก.)', 'num']];
+  const DEFAULT = { species: 'dog', bw: 10, state: 'adult_neutered', ageMonths: 3, adultBw: null, targetBw: null, method: 'factor', factor: null,
+    customKcal: null, catOverweight: false, standard: 'FEDIAF2025', mode: 'daily', input: 'grams', meals: 2, items: [], group: 'all', q: '' };
+  const LS = 'pn-calc-state-v1', LSM = 'pn-calc-mine-v1';
+
+  let S = Object.assign({}, DEFAULT), mine = [];
+  const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+
+  const allFoods = () => D.foods.concat(mine);
+  const foodById = id => allFoods().find(f => f.id === id);
+  const fmt = v => { if (v == null || !isFinite(v)) return '–'; const a = Math.abs(v); const d = a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3; return v.toLocaleString('th-TH', { maximumFractionDigits: d, minimumFractionDigits: 0 }); };
+  const num = v => { const x = parseFloat(v); return isFinite(x) ? x : null; };
+
+  function animal() {
+    return { species: S.species, bw: S.bw > 0 ? S.bw : 1, state: S.state, ageMonths: S.ageMonths, adultBw: S.adultBw, targetBw: S.targetBw,
+      method: S.method, factor: S.factor, customKcal: S.customKcal, catOverweight: S.catOverweight };
+  }
+  function items() { return S.items.map(it => ({ food: foodById(it.id), g: +it.g || 0 })).filter(it => it.food); }
+
+  // ---------- pet form ----------
+  function fillStates() {
+    const sel = $('state'), st = C.STATES[S.species];
+    if (!st[S.state]) S.state = 'adult_neutered';
+    sel.innerHTML = Object.keys(st).map(k => `<option value="${k}">${esc(st[k].th)}</option>`).join('');
+    sel.value = S.state;
+  }
+  function syncPetForm() {
+    document.querySelectorAll('[data-sp]').forEach(b => b.setAttribute('aria-checked', b.dataset.sp === S.species));
+    fillStates();
+    $('bw').value = S.bw ?? '';
+    $('ageMonths').value = S.ageMonths ?? ''; $('adultBw').value = S.adultBw ?? ''; $('targetBw').value = S.targetBw ?? '';
+    $('method').value = S.method; $('customKcal').value = S.customKcal ?? ''; $('catOverweight').checked = !!S.catOverweight;
+    $('standard').value = S.standard;
+    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-checked', b.dataset.mode === S.mode));
+    document.querySelectorAll('[data-input]').forEach(b => b.setAttribute('aria-checked', b.dataset.input === S.input));
+    showOpts();
+  }
+  function showOpts() {
+    const growth = S.state === 'growth';
+    $('f-age').hidden = !growth; $('f-adult').hidden = !growth;
+    $('f-target').hidden = S.state !== 'weight_loss';
+    $('f-factor').hidden = S.method !== 'factor'; $('f-custom').hidden = S.method !== 'custom';
+    $('f-over').hidden = !(S.method === 'nrc' && S.species === 'cat' && S.state !== 'growth');
+    const a = animal(), d = C.defaultFactor(a), r = C.factorRange(a);
+    $('factor').placeholder = d;
+    if (S.factor == null) $('factor').value = '';
+    $('factorHint').textContent = 'ค่าเริ่มต้น ' + d + (r[0] !== r[1] ? ' ช่วงที่แนะนำ ' + r[0] + '–' + r[1] : '');
+  }
+
+  // ---------- items ----------
+  const isRatio = () => S.input === 'ratio';
+  // ratio mode: recompute grams per day from parts so the mix meets MER
+  let ratioRes = null;
+  function applyRatio() {
+    ratioRes = null;
+    if (!isRatio()) return;
+    const its = S.items.map(it => ({ food: foodById(it.id), p: +it.p || 0, it })).filter(x => x.food);
+    const r = C.gramsFromRatio(its, C.energy(animal()).mer);
+    its.forEach((x, i) => { x.it.g = r ? Math.round(r.items[i].g * 10) / 10 : 0; });
+    ratioRes = r;
+  }
+  function itemSub(it, kc, i) {
+    let h = `<span class="kc">${kc == null ? 'ไม่มีข้อมูลพลังงาน' : fmt(kc) + ' kcal'}</span>`;
+    if (isRatio()) h = `<span class="gday">${ratioRes ? '≈ ' + fmt(it.g) + ' ก./วัน · ' + fmt(ratioRes.items[i].pct) + '%' : ''}</span> · ` + h;
+    return h + (SRC[it.food.source] ? ' · ' + esc(SRC[it.food.source]) : '');
+  }
+  function renderItems() {
+    const its = items(), box = $('items'), ratio = isRatio();
+    if (!its.length) { box.innerHTML = '<p class="empty">ยังไม่มีวัตถุดิบ เลือกจากรายการด้านล่าง หรือกดใส่ตัวอย่าง</p>'; return; }
+    box.innerHTML = its.map((it, i) => {
+      const k = C.foodKcal(it.food), kc = k == null ? null : k * it.g / 100;
+      const warn = it.food.toxic ? ' warn' : '';
+      const v = ratio ? (S.items[i].p ?? '') : it.g, step = ratio ? 1 : 10, u = ratio ? 'ส่วน' : 'กรัม';
+      return `<div class="it${warn}" data-i="${i}">
+        <div><div class="it-name">${esc(it.food.name_th)}${it.food.toxic ? '<span class="badge red">อันตราย</span>' : ''}</div>
+        <div class="it-sub">${itemSub(it, kc, i)}</div></div>
+        <div class="it-g"><button type="button" data-d="-${step}" aria-label="ลด ${step} ${u}">−</button>
+          <input type="number" inputmode="decimal" min="0" step="any" value="${v}" aria-label="${ratio ? 'สัดส่วน' : 'กรัม'}ของ ${esc(it.food.name_th)}" id="g-${esc(it.food.id)}">
+          <button type="button" data-d="${step}" aria-label="เพิ่ม ${step} ${u}">+</button><span class="small unit">${ratio ? 'ส่วน' : 'ก.'}</span></div>
+        <button type="button" class="it-x" aria-label="ลบ ${esc(it.food.name_th)}">×</button></div>`;
+    }).join('');
+  }
+  function refreshItemSubs() { // update kcal/grams text without re-rendering inputs (keeps focus while typing)
+    const its = items();
+    document.querySelectorAll('#items .it').forEach(row => {
+      const i = +row.dataset.i, it = its[i]; if (!it) return;
+      const k = C.foodKcal(it.food); row.querySelector('.it-sub').innerHTML = itemSub(it, k == null ? null : k * it.g / 100, i);
+    });
+  }
+  function renderPortion() {
+    const box = $('portion'), its = items();
+    $('ratioHint').hidden = !isRatio();
+    $('btnScale').hidden = isRatio();
+    box.hidden = !isRatio() || !its.length;
+    if (box.hidden) return;
+    if (!ratioRes) { box.innerHTML = '<p class="small">ใส่สัดส่วนอย่างน้อยหนึ่งวัตถุดิบที่มีข้อมูลพลังงาน</p>'; return; }
+    const m = S.meals > 0 ? S.meals : 1;
+    box.innerHTML = `<h3>ปริมาณที่ต้องให้</h3>
+      <label class="meals">แบ่งให้วันละ <select id="meals">${[1, 2, 3, 4].map(n => `<option value="${n}"${n === m ? ' selected' : ''}>${n} มื้อ</option>`).join('')}</select></label>
+      <table><thead><tr><th>วัตถุดิบ</th><th class="num">ต่อวัน</th><th class="num">ต่อมื้อ</th></tr></thead><tbody>
+      ${ratioRes.items.map(x => `<tr><td>${esc(x.food.name_th)}</td><td class="num">${fmt(x.g)} ก.</td><td class="num">${fmt(x.g / m)} ก.</td></tr>`).join('')}
+      </tbody><tfoot><tr><td>รวม</td><td class="num">${fmt(ratioRes.totalGrams)} ก.</td><td class="num">${fmt(ratioRes.totalGrams / m)} ก.</td></tr></tfoot></table>
+      <p class="small">ส่วนผสมนี้ให้พลังงาน ${fmt(ratioRes.kcalPer100g)} kcal ต่อ 100 กรัม ปริมาณคิดจากน้ำหนักวัตถุดิบตามที่เลือกไว้ (ดิบหรือสุก) ดูว่าสารอาหารครบไหมได้ที่ตารางผลด้านล่าง</p>`;
+  }
+  function addFood(id) {
+    const f = foodById(id); if (!f) return;
+    const ex = S.items.find(x => x.id === id);
+    const g = f.group === 'oil' ? 5 : f.group === 'supp' ? 1 : f.group === 'warn' ? 10 : 50;
+    const p = f.group === 'oil' ? 0.1 : f.group === 'supp' ? 0.02 : 1;
+    if (isRatio()) { if (ex) ex.p = (+ex.p || 0) + p; else S.items.push({ id, g: 0, p }); }
+    else if (ex) ex.g = (+ex.g || 0) + g; else S.items.push({ id, g });
+    update(true);
+  }
+
+  // ---------- picker ----------
+  function renderPicker() {
+    $('groups').innerHTML = GROUPS.filter(g => g[0] !== 'mine' || mine.length).map(g => `<button type="button" data-g="${g[0]}" aria-pressed="${S.group === g[0]}">${g[1]}</button>`).join('');
+    const q = (S.q || '').trim().toLowerCase();
+    const list = allFoods().filter(f => (S.group === 'all' || (S.group === 'mine' ? f.source === 'mine' : f.group === S.group))
+      && (!q || (f.name_th + ' ' + (f.name_en || '')).toLowerCase().includes(q)));
+    $('pick').innerHTML = list.length ? list.map(f => {
+      const k = C.foodKcal(f);
+      return `<li><button type="button" data-add="${esc(f.id)}"><span>${esc(f.name_th)}${f.toxic ? '<span class="badge red">ห้ามให้</span>' : ''}</span><span class="k">${k == null ? '' : fmt(k) + ' kcal/100 ก.'}</span></button></li>`;
+    }).join('') : '<li class="empty" style="padding:10px 12px">ไม่พบวัตถุดิบนี้ ลองคำอื่น หรือเพิ่มเป็นวัตถุดิบของฉันเอง</li>';
+  }
+
+  // ---------- results ----------
+  let last = null;
+  function compute() {
+    const a = animal(), its = items();
+    const en = C.energy(a);
+    const t = C.totals(its, a.species);
+    const prof = C.profile(D.req, S.standard, a, en);
+    const rows = C.compare(t, prof, en, S.mode);
+    const warns = C.toxicWarnings(its, a, D.toxic_foods);
+    return last = { a, its, en, t, prof, rows, warns, cap: C.caPRange(prof) };
+  }
+
+  function renderEnergy(r) {
+    const { en, t } = r, pct = en.mer > 0 ? t.kcal / en.mer * 100 : 0;
+    const how = en.method === 'custom' ? 'ใส่เอง' : en.method === 'nrc' ? 'สูตร NRC: ' + en.formula : 'RER ' + fmt(en.rer) + ' × ' + en.factor;
+    $('gauge').innerHTML = `<div class="small">สูตรนี้ให้พลังงาน</div>
+      <div class="g-big"><span class="g-num">${fmt(t.kcal)}</span><span>จาก ${fmt(en.mer)} kcal ต่อวัน</span></div>
+      <div class="g-bar"><i style="width:${Math.min(100, pct)}%"></i></div>
+      <div class="g-row"><b>${fmt(pct)}% ของความต้องการ</b><span>${fmt(t.grams)} กรัม</span></div>`;
+    $('dock').innerHTML = `<b>${fmt(t.kcal)} / ${fmt(en.mer)} kcal</b><div class="g-bar"><i style="width:${Math.min(100, pct)}%"></i></div><b>${fmt(pct)}%</b>`;
+    $('energyLine').innerHTML = `ต้องการพลังงานประมาณ <b>${fmt(en.mer)} kcal/วัน</b><br><span class="small">${esc(how)}${en.rerBw !== r.a.bw ? ' (RER คิดจากน้ำหนักเป้าหมาย ' + fmt(en.rerBw) + ' กก.)' : ''}</span>`
+      + en.notes.map(n => `<br><span class="small">${esc(n)}</span>`).join('');
+  }
+
+  function renderWarnings(r) {
+    const cat = r.a.species === 'cat';
+    let h = r.warns.map(w => `<div class="alert"><b>อันตราย: ${esc(w.foods.join(', '))}</b>
+      <p>${w.appliesTo ? (w.info && w.info.name_th ? esc(w.info.name_th) + ' เป็นพิษต่อ' + (cat ? 'แมว' : 'สุนัข') + ' ไม่ควรให้' : 'ไม่ควรให้')
+        : 'แหล่งข้อมูลที่ใช้ระบุความเป็นพิษไว้ในสุนัข ยังไม่มีปริมาณสำหรับแมว ควรหลีกเลี่ยง'}</p>
+      ${w.doseText ? `<p>${esc(w.doseText)}</p>` : ''}${TOXNOTE[w.id] ? `<p class="small">${esc(TOXNOTE[w.id])}</p>` : ''}</div>`).join('');
+    const vitANote = cat && r.its.some(it => it.food.n && (it.food.n.bcar_ug || 0) > 0);
+    if (vitANote) h += '<div class="info">แมวเปลี่ยนเบตาแคโรทีนในผักเป็นวิตามินเอไม่ได้ แอปจึงนับเฉพาะเรตินอลจากเนื้อสัตว์และไข่</div>';
+    if (cat) h += '<div class="info">ข้อมูลวัตถุดิบชุดนี้ไม่มีค่าทอรีน แมวต้องได้ทอรีนเพียงพอ ควรปรึกษาสัตวแพทย์เรื่องการเสริม</div>';
+    if (!r.prof.stages.length) h += `<div class="info">${esc(STD[S.standard])} ในไฟล์อ้างอิงไม่มีค่าสำหรับช่วงวัยนี้ ลองเลือกมาตรฐานอื่น</div>`;
+    $('warn').innerHTML = h;
+  }
+
+  function stageText(r) {
+    const st = r.prof.stages; if (!st.length) return '';
+    const m = { adult_mer95: 'สุนัขโต กินพลังงานต่ำ (95 kcal/กก.^0.75)', adult_mer110: 'สุนัขโต (110 kcal/กก.^0.75)', adult_mer75: 'แมวโต กินพลังงานต่ำ (75 kcal/กก.^0.67)',
+      adult_mer100: 'แมวโต (100 kcal/กก.^0.67)', early_growth_reproduction: 'ลูกสุนัขต่ำกว่า 14 สัปดาห์ หรือแม่ตั้งท้องและให้นม', late_growth: 'ลูกสุนัข 14 สัปดาห์ขึ้นไป',
+      late_growth_adult_bw_le15kg: 'โตเต็มที่ไม่เกิน 15 กก.', late_growth_adult_bw_gt15kg: 'โตเต็มที่เกิน 15 กก.', growth_reproduction: 'ช่วงโตและสืบพันธุ์',
+      growth: 'ลูกแมว', reproduction: 'แม่ตั้งท้องและให้นม', adult_maintenance: 'โตเต็มวัย', growth_large_breed: 'พันธุ์ใหญ่ (โตเต็มที่ 32 กก. ขึ้นไป)',
+      adult_maintenance_RA: 'โตเต็มวัย ค่าแนะนำ (RA)', growth_4_14wk_RA: 'ลูกสุนัข 4–14 สัปดาห์ ค่าแนะนำ (RA)' };
+    return 'ใช้ค่าของ ' + STD[S.standard] + ': ' + st.map(s => m[s] || s).join(' + ');
+  }
+
+  function renderTable(r) {
+    $('modeNote').textContent = (S.mode === 'daily'
+      ? 'เทียบปริมาณที่ได้จากสูตรกับปริมาณที่ต้องการทั้งวัน ถ้าสูตรให้พลังงานไม่ครบ สารอาหารจะดูขาดตามไปด้วย'
+      : 'เทียบความเข้มข้นต่อ 1000 kcal กับค่ามาตรฐาน ดูว่าสูตรสมดุลไหม ถ้าป้อนจนพลังงานครบ') + ' · ' + stageText(r);
+    const counts = { low: 0, near: 0, ok: 0, over: 0 };
+    r.rows.forEach(x => { if (x.status === 'ok_partial') counts.ok++; else if (counts[x.status] != null) counts[x.status]++; });
+    let cap = '';
+    if (r.t.caP != null || r.cap) {
+      const c = r.t.caP, rg = r.cap;
+      let st = '';
+      const lowP = '<span class="st s-near">ฟอสฟอรัสมากกว่าแคลเซียม (AAFCO กำหนดขั้นต่ำ 1 : 1)</span>';
+      if (c != null && rg) st = (rg.max != null && c > rg.max) ? '<span class="st s-over">สูงเกิน</span>' : (rg.min != null && c < rg.min) ? '<span class="st s-low">ต่ำกว่าขั้นต่ำ</span>' : (c < 1 ? lowP : '<span class="st s-ok">อยู่ในช่วง</span>');
+      else if (c != null && c < 1) st = lowP;
+      cap = `<div class="cap"><span>สัดส่วนแคลเซียมต่อฟอสฟอรัส <b>${c == null ? '–' : fmt(c) + ' : 1'}</b></span>
+        <span class="small">${rg ? (rg.min != null ? 'ช่วงที่ยอมรับ ' + rg.min + '–' + rg.max + ' : 1' : 'ไม่เกิน ' + rg.max + ' : 1') + (VER[rg.verified] ? ' (' + VER[rg.verified] + ')' : '') : 'มาตรฐานนี้ไม่ระบุช่วง'}</span>${st}</div>`;
+    }
+    $('summary').innerHTML = (r.its.length ? `<div class="counts"><div class="low"><b>${counts.low}</b>ขาด</div><div class="near"><b>${counts.near}</b>เกือบพอ</div><div class="ok"><b>${counts.ok}</b>พอ</div><div class="over"><b>${counts.over}</b>เกิน</div></div>` : '') + cap;
+    if (!r.its.length) { $('table').innerHTML = '<p class="empty">เพิ่มวัตถุดิบเพื่อดูผล</p>'; return; }
+    const head = `<thead><tr><th>สารอาหาร</th><th>ได้</th><th>ต้องการ</th><th>สถานะ</th></tr></thead>`;
+    let h = '';
+    Object.keys(NGROUP).forEach(g => {
+      const rows = r.rows.filter(x => x.group === g); if (!rows.length) return;
+      h += `<h3 class="grp">${NGROUP[g]}</h3><table class="stack">${head}<tbody>` + rows.map(x => {
+        const u = UNIT[x.unit] || x.unit, ge = x.missing.length && x.have != null ? '≥ ' : '';
+        const have = x.have == null ? 'ไม่มีข้อมูล' : ge + fmt(x.have) + ' ' + u;
+        const need = x.need != null ? fmt(x.need) + ' ' + u : (x.req && x.req.max != null ? 'ไม่ระบุขั้นต่ำ' : '–');
+        const flags = [];
+        if (x.req && x.req.max != null) flags.push('สูงสุด ' + fmt(x.req.max) + ' ' + u + '/1000 kcal (' + (MAXT[x.req.maxType] || x.req.maxType || '') + ')');
+        if (x.req && VER[x.req.verified]) flags.push(VER[x.req.verified]);
+        if (x.missing.length && x.have != null) flags.push(x.missing.length + ' วัตถุดิบไม่มีค่านี้ ค่าจริงอาจสูงกว่า');
+        const pct = x.pct == null ? '' : fmt(x.pct) + '%';
+        const w = x.pct == null ? 0 : Math.min(100, x.pct);
+        return `<tr><td class="nm">${esc(x.label)}${flags.map(f => `<span class="flag">${esc(f)}</span>`).join('')}</td>
+          <td class="num">${have}</td><td class="num">${need}</td>
+          <td><span class="st s-${x.status}">${STATUS[x.status]}${pct ? ' ' + pct : ''}</span>${x.pct != null ? `<div class="bar"><i class="s-${x.status}" style="width:${w}%"></i></div>` : ''}</td></tr>`;
+      }).join('') + '</tbody></table>';
+    });
+    h += '<p class="small">พอ* = ถึงเกณฑ์แล้วแม้บางวัตถุดิบไม่มีข้อมูล · ช่อง "ไม่มีข้อมูล" แปลว่าวัตถุดิบที่เลือกไม่มีค่านั้นในชุดข้อมูล ไม่ได้แปลว่าเป็นศูนย์</p>';
+    $('table').innerHTML = h;
+  }
+
+  function renderSources() {
+    $('srcList').innerHTML = D.foods.filter(f => f.source !== 'none').map(f => {
+      const own = f.source === 'formula' || f.source === 'estimate';
+      const ref = own ? esc(f.note) + (f.url ? ` · <a href="${esc(f.url)}">แหล่งข้อมูล</a>` : '')
+        : [f.fdcId ? `<a href="${esc(f.url)}">FDC ${esc(f.fdcId)}</a>` : '', f.ndb ? 'NDB ' + esc(f.ndb) : '',
+           f.mext ? `<a href="${esc(f.url)}">MEXT ${esc(f.mext)}</a>` : ''].filter(Boolean).join(' · ');
+      return `<div class="src"><b>${esc(f.name_th)}</b> <span class="badge">${esc(SRC[f.source])}</span><br><span class="small">${esc(f.name_en || '')}${f.name_en ? ' · ' : ''}${ref}${f.note && !own ? ' · ' + esc(f.note) : ''}</span></div>`;
+    }).join('');
+  }
+
+  function update(itemsChanged) {
+    applyRatio();
+    save();
+    if (itemsChanged) renderItems(); else if (isRatio()) refreshItemSubs();
+    renderPortion();
+    const r = compute();
+    renderEnergy(r); renderWarnings(r); renderTable(r);
+  }
+
+  // ---------- my foods ----------
+  function renderMineForm() {
+    $('mineForm').innerHTML = MINE_FIELDS.map(f => `<label>${f[1]}<input id="m-${f[0]}" ${f[2] === 'num' ? 'type="number" inputmode="decimal" step="any" min="0"' : 'type="text"'}></label>`).join('');
+    $('mineJson').value = JSON.stringify(mine.map(m => ({ name: m.name_th, n: m.n })));
+  }
+  function mineFrom(name, n) {
+    return { id: 'mine_' + Math.random().toString(36).slice(2, 9), group: 'mine', name_th: name, name_en: null, source: 'mine', note: null, toxic: null, n };
+  }
+  function saveMine() {
+    const v = {}; MINE_FIELDS.forEach(f => { v[f[0]] = f[2] === 'num' ? num($('m-' + f[0]).value) : $('m-' + f[0]).value.trim(); });
+    if (!v.name) { $('mineMsg').textContent = 'ใส่ชื่อวัตถุดิบก่อน'; return; }
+    if (v.protein == null && v.fat == null && v.kcal_me == null) { $('mineMsg').textContent = 'ใส่พลังงาน หรือโปรตีนกับไขมันอย่างน้อยหนึ่งค่า'; return; }
+    const g2 = x => x == null ? null : x / 1000;
+    const keys = C.NUTRIENTS.map(n => n[0]); const n = {}; keys.forEach(k => n[k] = null);
+    Object.assign(n, { kcal_me: v.kcal_me, protein: v.protein, fat: v.fat, carb: v.carb, fiber: v.fiber, calcium: g2(v.calcium_mg), phosphorus: g2(v.phosphorus_mg),
+      sodium: g2(v.sodium_mg), potassium: g2(v.potassium_mg), magnesium: g2(v.magnesium_mg), iron: v.iron, zinc: v.zinc, copper: v.copper, selenium: v.selenium,
+      vit_a_iu: v.vit_a_iu, vit_d: v.vit_d, vit_e_iu: v.vit_e_iu, taurine: v.taurine });
+    mine.push(mineFrom(v.name, n)); ls.set(LSM, mine);
+    MINE_FIELDS.forEach(f => { $('m-' + f[0]).value = ''; });
+    $('mineMsg').textContent = 'บันทึก "' + v.name + '" แล้ว อยู่ในกลุ่ม "ของฉัน"';
+    S.group = 'mine'; renderPicker(); $('mineJson').value = JSON.stringify(mine.map(m => ({ name: m.name_th, n: m.n })));
+  }
+
+  // ---------- persistence ----------
+  function save() { ls.set(LS, S); }
+  window.claude?.hot?.snapshot?.(() => ({ S, mine }));
+
+  function summaryText() {
+    const r = last || compute();
+    const lines = [`${r.a.species === 'dog' ? 'สุนัข' : 'แมว'} ${r.a.bw} กก. · ${C.STATES[r.a.species][r.a.state].th}`,
+      `ต้องการ ${fmt(r.en.mer)} kcal/วัน · สูตรให้ ${fmt(r.t.kcal)} kcal (${fmt(r.t.kcal / r.en.mer * 100)}%)`,
+      'วัตถุดิบ: ' + r.its.map((it, i) => it.food.name_th + ' ' + fmt(it.g) + ' ก.' + (isRatio() ? ' (' + fmt(+S.items[i].p || 0) + ' ส่วน)' : '')).join(', '),
+      ...(isRatio() && ratioRes ? ['แบ่งให้วันละ ' + (S.meals || 1) + ' มื้อ มื้อละ ' + fmt(ratioRes.totalGrams / (S.meals || 1)) + ' ก.'] : []),
+      stageText(r) + (S.mode === 'daily' ? ' · เทียบต่อวัน' : ' · เทียบต่อ 1000 kcal')];
+    r.rows.forEach(x => { if (x.have != null || x.req) lines.push(`${x.label}: ${x.have == null ? 'ไม่มีข้อมูล' : fmt(x.have)} / ${x.need == null ? '–' : fmt(x.need)} ${UNIT[x.unit] || x.unit} ${STATUS[x.status]}${x.pct != null ? ' ' + fmt(x.pct) + '%' : ''}`); });
+    if (r.t.caP != null) lines.push('Ca:P = ' + fmt(r.t.caP) + ' : 1');
+    r.warns.forEach(w => lines.push('อันตราย: ' + w.foods.join(', ')));
+    return lines.join('\n');
+  }
+
+  function start(saved) {
+    const st = (saved && saved.S) || ls.get(LS);
+    if (st) S = Object.assign({}, DEFAULT, st);
+    const AL = D.aliases || {}; // ids renamed in v1.1 keep saved recipes working
+    S.items = (S.items || []).map(it => AL[it.id] ? Object.assign({}, it, { id: AL[it.id] }) : it);
+    mine = (saved && saved.mine) || ls.get(LSM) || [];
+    renderMineForm(); syncPetForm(); renderPicker(); renderSources(); update(true);
+
+    document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { S.species = b.dataset.sp; S.factor = null; if (S.species === 'cat' && S.bw > 8) S.bw = 4; syncPetForm(); update(false); });
+    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; syncPetForm(); update(false); });
+    $('state').onchange = e => { S.state = e.target.value; S.factor = null; showOpts(); update(false); };
+    $('method').onchange = e => { S.method = e.target.value; showOpts(); update(false); };
+    $('standard').onchange = e => { S.standard = e.target.value; showOpts(); update(false); };
+    $('catOverweight').onchange = e => { S.catOverweight = e.target.checked; update(false); };
+    [['bw', 'bw'], ['ageMonths', 'ageMonths'], ['adultBw', 'adultBw'], ['targetBw', 'targetBw'], ['factor', 'factor'], ['customKcal', 'customKcal']].forEach(([id, k]) => {
+      $(id).oninput = e => { S[k] = num(e.target.value); if (id === 'ageMonths') showOpts(); update(false); };
+    });
+    $('items').oninput = e => {
+      const row = e.target.closest('.it'); if (!row || e.target.tagName !== 'INPUT') return;
+      S.items[+row.dataset.i][isRatio() ? 'p' : 'g'] = Math.max(0, num(e.target.value) || 0); update(false);
+      if (!isRatio()) refreshItemSubs();
+    };
+    $('items').onclick = e => {
+      const row = e.target.closest('.it'); if (!row) return; const i = +row.dataset.i;
+      if (e.target.closest('.it-x')) { S.items.splice(i, 1); update(true); return; }
+      const d = e.target.closest('[data-d]'); if (d) { const k = isRatio() ? 'p' : 'g'; S.items[i][k] = Math.max(0, Math.round(((+S.items[i][k] || 0) + (+d.dataset.d)) * 100) / 100); update(true); }
+    };
+    document.querySelectorAll('[data-input]').forEach(b => b.onclick = () => {
+      if (S.input === b.dataset.input) return;
+      if (b.dataset.input === 'ratio') { // start the ratio from the current grams, smallest main item = 1 part
+        const gs = S.items.map(it => +it.g || 0).filter(g => g > 0), big = gs.filter(g => g >= 10);
+        const base = big.length ? Math.min(...big) : gs.length ? Math.min(...gs) : 1;
+        S.items.forEach(it => { if (it.p == null || !(it.p > 0)) it.p = Math.round((+it.g || 0) / base * 100) / 100; });
+      }
+      S.input = b.dataset.input; syncPetForm(); update(true);
+    });
+    $('portion').onchange = e => { if (e.target.id === 'meals') { S.meals = +e.target.value; save(); renderPortion(); } };
+    $('groups').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; S.group = b.dataset.g; save(); renderPicker(); };
+    $('search').oninput = e => { S.q = e.target.value; renderPicker(); };
+    $('pick').onclick = e => { const b = e.target.closest('[data-add]'); if (b) addFood(b.dataset.add); };
+    $('btnExample').onclick = () => { S.items = [{ id: 'fdc_168880', g: 100, p: 2 }, { id: 'fdc_170393', g: 50, p: 1 }, { id: 'fdc_170440', g: 50, p: 1 }]; update(true); };
+    $('btnClear').onclick = () => { S.items = []; update(true); };
+    $('btnScale').onclick = () => {
+      const r = last || compute(); const sc = C.scaleToEnergy(r.its, r.en.mer); if (!sc) return;
+      S.items = sc.map(it => ({ id: it.food.id, g: it.g })); update(true);
+    };
+    $('btnMineSave').onclick = saveMine;
+    $('btnMineCopy').onclick = () => { navigator.clipboard?.writeText($('mineJson').value).then(() => $('mineIo').textContent = 'คัดลอกแล้ว', () => { $('mineJson').select(); $('mineIo').textContent = 'คัดลอกไม่ได้ ให้กดค้างที่ข้อความแล้วคัดลอกเอง'; }); };
+    $('btnMineImport').onclick = () => {
+      try {
+        const arr = JSON.parse($('mineJson').value); if (!Array.isArray(arr)) throw 0;
+        let n = 0; arr.forEach(x => { if (x && typeof x.name === 'string' && x.n && typeof x.n === 'object') { mine.push(mineFrom(x.name.slice(0, 80), x.n)); n++; } });
+        ls.set(LSM, mine); renderPicker(); $('mineIo').textContent = 'นำเข้า ' + n + ' รายการ';
+      } catch (e) { $('mineIo').textContent = 'ข้อความไม่ถูกต้อง'; }
+    };
+    $('btnCopy').onclick = () => { navigator.clipboard?.writeText(summaryText()).then(() => $('copyMsg').textContent = 'คัดลอกแล้ว', () => $('copyMsg').textContent = 'คัดลอกไม่ได้ในหน้านี้'); };
+    addEventListener('claude:export', e => e.detail?.setRows?.('#table', (last ? last.rows : []).map(x => ({ 'สารอาหาร': x.label, 'ได้': x.have == null ? 'ไม่มีข้อมูล' : fmt(x.have), 'ต้องการ': x.need == null ? '' : fmt(x.need), 'หน่วย': x.unit, 'สถานะ': STATUS[x.status], '%': x.pct == null ? '' : fmt(x.pct) }))));
+  }
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}

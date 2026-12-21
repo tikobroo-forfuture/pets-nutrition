@@ -1,0 +1,372 @@
+{
+ "as_of": "2026-12-20",
+ "units": "kcal ME per day; BW in kg",
+ "rer": [
+  {
+   "id": "rer_exp",
+   "formula": "70 * BW^0.75",
+   "valid_bw_kg": "any",
+   "species": [
+    "dog",
+    "cat"
+   ],
+   "sources": [
+    "AAHA2021",
+    "MERCK",
+    "PNA"
+   ]
+  },
+  {
+   "id": "rer_linear",
+   "formula": "30 * BW + 70",
+   "valid_bw_kg": [
+    2,
+    45
+   ],
+   "species": [
+    "dog",
+    "cat"
+   ],
+   "note": "Merck: use only for >2 kg and <45 kg",
+   "sources": [
+    "MERCK"
+   ]
+  }
+ ],
+ "mer_factors": {
+  "note": "MER = factor * RER. Individual animals can differ by about 30% (Merck) to 50% (PNA); adjust by body weight and body condition score.",
+  "dog": [
+   {
+    "state": "adult_neutered",
+    "AAHA2021": [
+     1.4,
+     1.6
+    ],
+    "MERCK": 1.6,
+    "PNA": 1.6
+   },
+   {
+    "state": "adult_intact",
+    "AAHA2021": [
+     1.6,
+     1.8
+    ],
+    "MERCK": 1.8,
+    "PNA": 1.8
+   },
+   {
+    "state": "inactive_obese_prone",
+    "AAHA2021": [
+     1.0,
+     1.2
+    ],
+    "MERCK": 1.4,
+    "PNA": [
+     1.2,
+     1.4
+    ]
+   },
+   {
+    "state": "weight_loss",
+    "AAHA2021": 1.0,
+    "PNA": 1.0,
+    "note": "factor applied to RER of target/ideal weight is common practice; not confirmed in these sources"
+   },
+   {
+    "state": "growth_lt_4_months",
+    "AAHA2021": 3.0,
+    "MERCK": 3.0,
+    "PNA": [
+     2,
+     3
+    ]
+   },
+   {
+    "state": "growth_ge_4_months",
+    "AAHA2021": 2.0,
+    "MERCK": 2.0,
+    "PNA": [
+     2,
+     3
+    ]
+   },
+   {
+    "state": "gestation",
+    "AAHA2021": "3.0 (last 21 days)",
+    "PNA": [
+     1.6,
+     2.0
+    ]
+   },
+   {
+    "state": "lactation",
+    "AAHA2021": "3.0 to >=6.0 by litter size and week",
+    "PNA": [
+     2,
+     6
+    ]
+   },
+   {
+    "state": "work",
+    "AAHA2021": {
+     "light": [
+      1.6,
+      2.0
+     ],
+     "moderate": [
+      2.0,
+      5.0
+     ],
+     "heavy": [
+      5.0,
+      11.0
+     ]
+    },
+    "note": "AAHA table layout garbled; work row species unclear"
+   }
+  ],
+  "cat": [
+   {
+    "state": "adult_neutered",
+    "AAHA2021": [
+     1.2,
+     1.4
+    ],
+    "MERCK": 1.2,
+    "PNA": 1.2
+   },
+   {
+    "state": "adult_intact",
+    "AAHA2021": [
+     1.4,
+     1.6
+    ],
+    "MERCK": 1.4,
+    "PNA": 1.4
+   },
+   {
+    "state": "inactive_obese_prone",
+    "AAHA2021": 1.0,
+    "MERCK": 1.0,
+    "PNA": 1.0
+   },
+   {
+    "state": "weight_loss",
+    "AAHA2021": 0.8,
+    "PNA": [
+     0.8,
+     1.0
+    ]
+   },
+   {
+    "state": "growth",
+    "AAHA2021": 2.5,
+    "MERCK": "2.5 or free choice",
+    "PNA": [
+     2,
+     3
+    ]
+   },
+   {
+    "state": "gestation",
+    "AAHA2021": [
+     1.6,
+     2.0
+    ],
+    "PNA": [
+     2,
+     3
+    ]
+   },
+   {
+    "state": "lactation",
+    "AAHA2021": [
+     2.0,
+     6.0
+    ],
+    "PNA": [
+     2,
+     6
+    ]
+   }
+  ]
+ },
+ "nrc2006_equations": [
+  {
+   "id": "dog_growth",
+   "formula": "130 * BW^0.75 * 3.2 * (exp(-0.87*p) - 0.1)",
+   "vars": {
+    "BW": "current body weight kg",
+    "p": "BW / expected mature BW"
+   },
+   "sources": [
+    "PUPPY_NRC"
+   ]
+  },
+  {
+   "id": "dog_adult_pet_example",
+   "formula": "95 * BW^0.75",
+   "note": "value used by WikiVet/Mars table; NRC lists a range of coefficients (130 lab/young active; 94 large pet dog to 175 active Border collie per Dzanis). Exact NRC activity table not opened.",
+   "verified": false,
+   "sources": [
+    "DZANIS"
+   ]
+  },
+  {
+   "id": "cat_adult_lean",
+   "formula": "100 * BW^0.67",
+   "applies": "BCS <= 5/9",
+   "sources": [
+    "CAT_NRC",
+    "WSAVA_CAT"
+   ]
+  },
+  {
+   "id": "cat_adult_overweight",
+   "formula": "130 * BW^0.4",
+   "applies": "BCS > 5/9",
+   "sources": [
+    "CAT_NRC",
+    "WSAVA_CAT"
+   ]
+  },
+  {
+   "id": "cat_growth",
+   "formula": "100 * BW^0.67 * 6.7 * (exp(-0.189*p) - 0.66)",
+   "vars": {
+    "p": "BW / expected mature BW"
+   },
+   "sources": [
+    "CAT_NRC"
+   ]
+  },
+  {
+   "id": "dog_gestation",
+   "formula": "maintenance + 26 * BW (from week 4 after mating to whelping)",
+   "sources": [
+    "DZANIS"
+   ]
+  },
+  {
+   "id": "dog_lactation",
+   "formula": "maintenance + 24 * BW per puppy (first 4 puppies), about half per extra puppy; peak 3-4x maintenance",
+   "note": "Dzanis estimate; NRC weekly factor L not confirmed",
+   "verified": false,
+   "sources": [
+    "DZANIS"
+   ]
+  },
+  {
+   "id": "cat_lactation_rule",
+   "formula": "2.0 to 2.5 x maintenance",
+   "sources": [
+    "DZANIS"
+   ]
+  }
+ ],
+ "fediaf_reference_mer": {
+  "dog_kcal_per_kg075": [
+   95,
+   110
+  ],
+  "cat_kcal_per_kg067": [
+   75,
+   100
+  ],
+  "note": "FEDIAF nutrient tables are built for these intakes. Dog adult range <90 to about 200 kcal/kg^0.75.",
+  "sources": [
+   "FEDIAF2025"
+  ]
+ },
+ "sources": {
+  "FEDIAF2025": {
+   "title": "FEDIAF Nutritional Guidelines for Complete and Complementary Pet Food for Cats and Dogs, 2025",
+   "url": "https://europeanpetfood.org/wp-content/uploads/2025/09/FEDIAF-Nutritional-Guidelines_2025-ONLINE.pdf",
+   "tables": "III-3b (dog, per 1000 kcal ME), III-4b (cat, per 1000 kcal ME)"
+  },
+  "AAFCO2016": {
+   "title": "AAFCO Dog and Cat Food Nutrient Profiles (MBRC 2015 Attachment A, replaces pp.148-163 of 2015 Official Publication)",
+   "url": "https://www.aafco.org/wp-content/uploads/2023/01/MBRC_minutes_Attachment_A.pdf"
+  },
+  "AAHA2021": {
+   "title": "2021 AAHA Nutrition and Weight Management Guidelines, Box 1",
+   "url": "http://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_box1.pdf"
+  },
+  "MERCK": {
+   "title": "Merck Veterinary Manual, Nutritional Requirements of Small Animals (Sanderson, updated Sep 2024)",
+   "url": "https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals"
+  },
+  "MERCK_T": {
+   "title": "Merck Veterinary Manual, Table: Daily Maintenance Energy Requirements for Dogs and Cats",
+   "url": "https://www.merckvetmanual.com/multimedia/table/daily-maintenance-energy-requirements-for-dogs-and-cats"
+  },
+  "PNA": {
+   "title": "Pet Nutrition Alliance, Calculating Calories Based on Pet Needs",
+   "url": "https://petnutritionalliance.org/wp-content/uploads/2023/03/MER.RER_.PNA_.pdf"
+  },
+  "NRC2006_SUM": {
+   "title": "NRC 2006 Nutrient Requirements of Dogs and Cats, Summary",
+   "url": "https://nap.nationalacademies.org/read/10668/chapter/2"
+  },
+  "PUPPY_NRC": {
+   "title": "Energy Requirements for Growth in the Norfolk Terrier (Animals 2021), quoting NRC 2006",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8152034/"
+  },
+  "CAT_NRC": {
+   "title": "Larsen 2017, Risk of obesity in the neutered cat (JFMS), quoting NRC 2006",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11104111/"
+  },
+  "WSAVA_CAT": {
+   "title": "WSAVA Calorie Needs for Healthy Adult Cats (2020)",
+   "url": "https://wsava.org/wp-content/uploads/2020/07/Calorie-Needs-for-Healthy-Adult-Cats-updated-July-2020.pdf"
+  },
+  "DZANIS": {
+   "title": "Dzanis, Nutrition in the Bitch and Queen During Pregnancy and Lactation (Kirk's CVT XV), via Veterian Key",
+   "url": "https://veteriankey.com/nutrition-in-the-bitch-and-queen-during-pregnancy-and-lactation/"
+  },
+  "USDA": {
+   "title": "USDA FoodData Central (SR Legacy), CC0",
+   "url": "https://fdc.nal.usda.gov/api-guide"
+  }
+ },
+ "japan_moe_guide": {
+  "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide/pdf/full.pdf",
+  "page": 17,
+  "dog_kcal_per_kg075": {
+   "weaning": 274,
+   "mid_growth": 200,
+   "adult": 132
+  },
+  "cat_kcal_per_kg_bw": {
+   "10_weeks": 250,
+   "20_weeks": 130,
+   "30_weeks": 100,
+   "40_50_weeks_active": 80,
+   "40_50_weeks_inactive": 70
+  },
+  "note": "reference values; adjust by activity and body condition. Cat coefficients are per kg BW (linear), not BW^0.67."
+ },
+ "nrc_cat_booklet_kcal_day": {
+  "url": "https://clasi.edvance360.com/upload/case/media/dropbox/cat_nutrition_final_1.pdf",
+  "lean_cat": {
+   "5lb": 170,
+   "10lb": 280,
+   "15lb": 360,
+   "20lb": 440
+  },
+  "overweight_cat": {
+   "5lb": 180,
+   "10lb": 240,
+   "15lb": 280,
+   "20lb": 310
+  },
+  "pregnant_nursing_4_kittens": {
+   "5lb": 336,
+   "10lb": 603,
+   "15lb": 851,
+   "20lb": 1091
+  },
+  "kitten_preweaning": "20-25 kcal per 100 g BW",
+  "lactation_gt2_kittens": "2-2.5 x mating-time intake"
+ }
+}
