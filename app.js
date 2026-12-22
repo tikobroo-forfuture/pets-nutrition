@@ -22,6 +22,8 @@
     ['vit_d', 'วิตามินดี (IU)', 'num'], ['vit_e_iu', 'วิตามินอี (IU)', 'num'], ['taurine', 'ทอรีน (ก.)', 'num']];
   const DEFAULT = { species: 'dog', bw: 10, state: 'adult_neutered', ageMonths: 3, adultBw: null, targetBw: null, method: 'factor', factor: null,
     customKcal: null, catOverweight: false, standard: 'FEDIAF2025', mode: 'daily', input: 'grams', meals: 2, items: [], group: 'all', q: '' };
+  const SAMPLE = [['fdc_171477', 130], ['jp_01168', 130], ['fdc_168449', 80], ['sr_01129', 50], ['fdc_170394', 40], ['fdc_171411', 5]].map(([id, g]) => ({ id, g, p: g / 40 }));
+  const sample = () => SAMPLE.map(x => Object.assign({}, x));
   const LS = 'pn-calc-state-v1', LSM = 'pn-calc-mine-v1';
 
   let S = Object.assign({}, DEFAULT), mine = [];
@@ -93,7 +95,7 @@
       const k = C.foodKcal(it.food), kc = k == null ? null : k * it.g / 100;
       const warn = it.food.toxic ? ' warn' : '';
       const v = ratio ? (S.items[i].p ?? '') : it.g, step = ratio ? 1 : 10, u = ratio ? 'ส่วน' : 'กรัม';
-      return `<div class="it${warn}" data-i="${i}">
+      return `<div class="it${warn}" data-i="${i}">${PNScene.swatch(it.food, "i" + i)}
         <div><div class="it-name">${esc(it.food.name_th)}${it.food.toxic ? '<span class="badge red">อันตราย</span>' : ''}</div>
         <div class="it-sub">${itemSub(it, kc, i)}</div></div>
         <div class="it-g"><button type="button" data-d="-${step}" aria-label="ลด ${step} ${u}">−</button>
@@ -140,9 +142,9 @@
     const q = (S.q || '').trim().toLowerCase();
     const list = allFoods().filter(f => (S.group === 'all' || (S.group === 'mine' ? f.source === 'mine' : f.group === S.group))
       && (!q || (f.name_th + ' ' + (f.name_en || '')).toLowerCase().includes(q)));
-    $('pick').innerHTML = list.length ? list.map(f => {
+    $('pick').innerHTML = list.length ? list.map((f, i) => {
       const k = C.foodKcal(f);
-      return `<li><button type="button" data-add="${esc(f.id)}"><span>${esc(f.name_th)}${f.toxic ? '<span class="badge red">ห้ามให้</span>' : ''}</span><span class="k">${k == null ? '' : fmt(k) + ' kcal/100 ก.'}</span></button></li>`;
+      return `<li><button type="button" data-add="${esc(f.id)}">${PNScene.swatch(f, "p" + i)}<span>${esc(f.name_th)}${f.toxic ? '<span class="badge red">ห้ามให้</span>' : ''}</span><span class="k">${k == null ? '' : fmt(k) + ' kcal/100 ก.'}</span></button></li>`;
     }).join('') : '<li class="empty" style="padding:10px 12px">ไม่พบวัตถุดิบนี้ ลองคำอื่น หรือเพิ่มเป็นวัตถุดิบของฉันเอง</li>';
   }
 
@@ -161,10 +163,13 @@
   function renderEnergy(r) {
     const { en, t } = r, pct = en.mer > 0 ? t.kcal / en.mer * 100 : 0;
     const how = en.method === 'custom' ? 'ใส่เอง' : en.method === 'nrc' ? 'สูตร NRC: ' + en.formula : 'RER ' + fmt(en.rer) + ' × ' + en.factor;
-    $('gauge').innerHTML = `<div class="small">สูตรนี้ให้พลังงาน</div>
-      <div class="g-big"><span class="g-num">${fmt(t.kcal)}</span><span>จาก ${fmt(en.mer)} kcal ต่อวัน</span></div>
-      <div class="g-bar"><i style="width:${Math.min(100, pct)}%"></i></div>
-      <div class="g-row"><b>${fmt(pct)}% ของความต้องการ</b><span>${fmt(t.grams)} กรัม</span></div>`;
+    const low = r.rows.filter(x => x.status === 'low').length, tox = r.warns.length, gap = en.mer - t.kcal;
+    const say = !r.its.length ? 'ชามยังว่างอยู่ เลือกวัตถุดิบด้านล่างได้เลย' : tox ? 'มีของที่ไม่ควรให้อยู่ในชาม' : pct < 90 ? 'พลังงานยังขาดอีก ' + fmt(gap) + ' kcal'
+      : pct <= 110 ? 'พลังงานพอดีสำหรับหนึ่งวัน' : 'พลังงานเกินไป ' + fmt(-gap) + ' kcal';
+    $('gauge').innerHTML = `<div class="g-big"><span class="num-big">${fmt(t.kcal)}</span><span>จาก ${fmt(en.mer)} kcal ต่อวัน</span></div>
+      <p class="verdict"><b>${say}</b>${r.its.length ? ` · อาหาร ${fmt(t.grams)} กรัม${low ? ` · <a href="#result">สารอาหารยังขาด ${low} ตัว</a>` : ''}` : ''}</p>`;
+    PNScene.draw($('scene'), { species: r.a.species, pct, items: r.its, toxic: tox, label: (r.a.species === 'cat' ? 'แมว' : 'สุนัข') + 'มองชามอาหารที่มีพลังงาน ' + fmt(pct) + '% ของที่ต้องการ' });
+    $('sampleNote').hidden = isRatio() || JSON.stringify(S.items.map(x => [x.id, +x.g])) !== JSON.stringify(SAMPLE.map(x => [x.id, x.g]));
     $('dock').innerHTML = `<b>${fmt(t.kcal)} / ${fmt(en.mer)} kcal</b><div class="g-bar"><i style="width:${Math.min(100, pct)}%"></i></div><b>${fmt(pct)}%</b>`;
     $('energyLine').innerHTML = `ต้องการพลังงานประมาณ <b>${fmt(en.mer)} kcal/วัน</b><br><span class="small">${esc(how)}${en.rerBw !== r.a.bw ? ' (RER คิดจากน้ำหนักเป้าหมาย ' + fmt(en.rerBw) + ' กก.)' : ''}</span>`
       + en.notes.map(n => `<br><span class="small">${esc(n)}</span>`).join('');
@@ -209,13 +214,13 @@
       cap = `<div class="cap"><span>สัดส่วนแคลเซียมต่อฟอสฟอรัส <b>${c == null ? '–' : fmt(c) + ' : 1'}</b></span>
         <span class="small">${rg ? (rg.min != null ? 'ช่วงที่ยอมรับ ' + rg.min + '–' + rg.max + ' : 1' : 'ไม่เกิน ' + rg.max + ' : 1') + (VER[rg.verified] ? ' (' + VER[rg.verified] + ')' : '') : 'มาตรฐานนี้ไม่ระบุช่วง'}</span>${st}</div>`;
     }
-    $('summary').innerHTML = (r.its.length ? `<div class="counts"><div class="low"><b>${counts.low}</b>ขาด</div><div class="near"><b>${counts.near}</b>เกือบพอ</div><div class="ok"><b>${counts.ok}</b>พอ</div><div class="over"><b>${counts.over}</b>เกิน</div></div>` : '') + cap;
+    $('summary').innerHTML = (r.its.length ? `<div class="counts"><div class="low"><b>${counts.low}</b>ขาด</div><div class="near"><b>${counts.near}</b>เกือบพอ</div><div class="ok"><b>${counts.ok}</b>พอ</div><div class="over"><b>${counts.over}</b>เกิน</div></div><div class="stripe" aria-hidden="true">${['low', 'near', 'ok', 'ok_partial', 'over', 'nodata'].flatMap(k => r.rows.filter(x => x.status === k)).map(x => `<i class="s-${x.status}" title="${esc(x.label)}"></i>`).join('')}</div>` : '') + cap;
     if (!r.its.length) { $('table').innerHTML = '<p class="empty">เพิ่มวัตถุดิบเพื่อดูผล</p>'; return; }
-    const head = `<thead><tr><th>สารอาหาร</th><th>ได้</th><th>ต้องการ</th><th>สถานะ</th></tr></thead>`;
+    const head = `<thead><tr><th>สารอาหาร</th><th class="num">ได้</th><th class="num">ต้องการ</th><th>เทียบเป้า</th></tr></thead>`;
     let h = '';
     Object.keys(NGROUP).forEach(g => {
       const rows = r.rows.filter(x => x.group === g); if (!rows.length) return;
-      h += `<h3 class="grp">${NGROUP[g]}</h3><table class="stack">${head}<tbody>` + rows.map(x => {
+      h += `<div class="g"><h3>${NGROUP[g]}</h3><table>${head}<tbody>` + rows.map(x => {
         const u = UNIT[x.unit] || x.unit, ge = x.missing.length && x.have != null ? '≥ ' : '';
         const have = x.have == null ? 'ไม่มีข้อมูล' : ge + fmt(x.have) + ' ' + u;
         const need = x.need != null ? fmt(x.need) + ' ' + u : (x.req && x.req.max != null ? 'ไม่ระบุขั้นต่ำ' : '–');
@@ -224,13 +229,13 @@
         if (x.req && VER[x.req.verified]) flags.push(VER[x.req.verified]);
         if (x.missing.length && x.have != null) flags.push(x.missing.length + ' วัตถุดิบไม่มีค่านี้ ค่าจริงอาจสูงกว่า');
         const pct = x.pct == null ? '' : fmt(x.pct) + '%';
-        const w = x.pct == null ? 0 : Math.min(100, x.pct);
-        return `<tr><td class="nm">${esc(x.label)}${flags.map(f => `<span class="flag">${esc(f)}</span>`).join('')}</td>
-          <td class="num">${have}</td><td class="num">${need}</td>
-          <td><span class="st s-${x.status}">${STATUS[x.status]}${pct ? ' ' + pct : ''}</span>${x.pct != null ? `<div class="bar"><i class="s-${x.status}" style="width:${w}%"></i></div>` : ''}</td></tr>`;
-      }).join('') + '</tbody></table>';
+        const w = x.pct == null ? 0 : Math.min(150, x.pct) / 1.5; // the bar runs to 150%, the target line sits at 100%
+        const dg = x.req && VER[x.req.verified] ? ' †' : '';
+        return `<tr><td class="nm">${esc(x.label)}${dg}${flags.map(f => `<span class="flag">${esc(f)}</span>`).join('')}</td>
+          <td class="num" data-l="ได้">${have}</td><td class="num" data-l="ต้องการ">${need}</td>
+          <td class="bcell"><span class="st s-${x.status}">${STATUS[x.status]}${pct ? ' ' + pct : ''}</span>${x.pct != null ? `<div class="bar"><i class="s-${x.status}" style="width:${w}%"></i></div>` : ''}</td></tr>`;
+      }).join('') + '</tbody></table></div>';
     });
-    h += '<p class="small">พอ* = ถึงเกณฑ์แล้วแม้บางวัตถุดิบไม่มีข้อมูล · ช่อง "ไม่มีข้อมูล" แปลว่าวัตถุดิบที่เลือกไม่มีค่านั้นในชุดข้อมูล ไม่ได้แปลว่าเป็นศูนย์</p>';
     $('table').innerHTML = h;
   }
 
@@ -295,7 +300,7 @@
 
   function start(saved) {
     const st = (saved && saved.S) || ls.get(LS);
-    if (st) S = Object.assign({}, DEFAULT, st);
+    S = Object.assign({}, DEFAULT, st || { items: sample() });
     const AL = D.aliases || {}; // ids renamed in v1.1 keep saved recipes working
     S.items = (S.items || []).map(it => AL[it.id] ? Object.assign({}, it, { id: AL[it.id] }) : it);
     mine = (saved && saved.mine) || ls.get(LSM) || [];
@@ -333,12 +338,14 @@
     $('groups').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; S.group = b.dataset.g; save(); renderPicker(); };
     $('search').oninput = e => { S.q = e.target.value; renderPicker(); };
     $('pick').onclick = e => { const b = e.target.closest('[data-add]'); if (b) addFood(b.dataset.add); };
-    $('btnExample').onclick = () => { S.items = [{ id: 'fdc_168880', g: 100, p: 2 }, { id: 'fdc_170393', g: 50, p: 1 }, { id: 'fdc_170440', g: 50, p: 1 }]; update(true); };
+    $('btnExample').onclick = () => { S.items = sample(); update(true); };
     $('btnClear').onclick = () => { S.items = []; update(true); };
     $('btnScale').onclick = () => {
       const r = last || compute(); const sc = C.scaleToEnergy(r.its, r.en.mer); if (!sc) return;
       S.items = sc.map(it => ({ id: it.food.id, g: it.g })); update(true);
     };
+    $('chkFull').onchange = e => $('table').classList.toggle('full', e.target.checked);
+    if (window.IntersectionObserver) new IntersectionObserver(e => $('dock').classList.toggle('off', e[0].isIntersecting)).observe($('gauge'));
     $('btnMineSave').onclick = saveMine;
     $('btnMineCopy').onclick = () => { navigator.clipboard?.writeText($('mineJson').value).then(() => $('mineIo').textContent = 'คัดลอกแล้ว', () => { $('mineJson').select(); $('mineIo').textContent = 'คัดลอกไม่ได้ ให้กดค้างที่ข้อความแล้วคัดลอกเอง'; }); };
     $('btnMineImport').onclick = () => {
