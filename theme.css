@@ -1,0 +1,224 @@
+/* ==========================================================================
+   ชามนี้พอไหม (Pets Nutrition) — LOCKED DESIGN SYSTEM & THEME TOKENS
+   ห้ามเปลี่ยนค่าสีหลักและสีแจ้งเตือนโดยไม่ได้รับอนุญาต (Do not alter locked hex values)
+   ========================================================================== */
+
+:root {
+  /* --- 1. Brand Core Palette (LOCKED) --- */
+  --pn-yellow: #FFC92E;
+  --pn-yellow-soft: #FFF6D6;
+  --pn-cobalt: #2137B5;
+  --pn-cobalt-dark: #162685;
+  --pn-cobalt-highlight: #4B63E6;
+  --pn-navy: #241033;
+  --pn-navy-muted: #5A4B68;
+
+  /* --- 2. Surfaces & Borders --- */
+  --pn-surface-white: #FFFFFF;
+  --pn-surface-cream: #FFFDF7;
+  --pn-surface-notes: #F3F1FA;
+  --pn-border-subtle: #E8E3F2;
+
+  /* --- 3. Bowl & Wooden Placemat --- */
+  --pn-bowl-body: #2137B5;
+  --pn-bowl-inner: #2D46CC;
+  --pn-bowl-rim: #4B63E6;
+  --pn-bowl-shadow: rgba(22, 38, 133, 0.28);
+  --pn-wood-top: #E8C39E;
+  --pn-wood-edge: #C6966B;
+  --pn-wood-grain: #D7AE84;
+
+  /* --- 4. Semantic Energy & Nutrient States (LOCKED) --- */
+  --pn-status-under: #F59E0B;
+  --pn-status-under-bg: #FEF3C7;
+  --pn-status-under-text: #92400E;
+
+  --pn-status-optimal: #22C55E;
+  --pn-status-optimal-bg: #DCFCE7;
+  --pn-status-optimal-text: #166534;
+
+  --pn-status-over: #EF4444;
+  --pn-status-over-bg: #FEE2E2;
+  --pn-status-over-text: #991B1B;
+
+  --pn-status-almost: #FACC15;
+  --pn-status-almost-bg: #FEF9C3;
+  --pn-status-almost-text: #854D0E;
+
+  --pn-status-excess-nutrient: #A855F7;
+  --pn-status-excess-nutrient-bg: #F3E8FF;
+  --pn-status-excess-nutrient-text: #6B21A8;
+
+  /* --- 5. Ingredient Category Pastel Cards (LOCKED) --- */
+  --pn-cat-poultry-bg: #FCF3E2;
+  --pn-cat-poultry-border: #E5CFA9;
+
+  --pn-cat-meat-bg: #FFDACA;
+  --pn-cat-meat-border: #EAB6A0;
+
+  --pn-cat-organ-bg: #F3E2D0;
+  --pn-cat-organ-border: #D7BBA0;
+
+  --pn-cat-fish-warm-bg: #FEE1D3;
+  --pn-cat-fish-warm-border: #EDBDA7;
+
+  --pn-cat-fish-cool-bg: #DDEBF4;
+  --pn-cat-fish-cool-border: #B5D1E4;
+
+  --pn-cat-egg-dairy-bg: #FFF2CD;
+  --pn-cat-egg-dairy-border: #E8D296;
+
+  --pn-cat-carb-bg: #E4F3EE;
+  --pn-cat-carb-border: #B8DDD1;
+
+  --pn-cat-tuber-bg: #EEDDEA;
+  --pn-cat-tuber-border: #D5BAD0;
+
+  --pn-cat-veg-warm-bg: #FFE9B9;
+  --pn-cat-veg-warm-border: #E6C782;
+
+  --pn-cat-veg-carrot-bg: #FDE2CA;
+  --pn-cat-veg-carrot-border: #E8BC98;
+
+  --pn-cat-veg-green-bg: #E4F1D7;
+  --pn-cat-veg-green-border: #BBD7A2;
+
+  --pn-cat-fruit-bg: #FCDEDB;
+  --pn-cat-fruit-border: #EAB7B2;
+
+  --pn-cat-oil-bg: #FEEFC3;
+  --pn-cat-oil-border: #E6CD88;
+
+  --pn-cat-mineral-bg: #DEEDF4;
+  --pn-cat-mineral-border: #B5D2E0;
+
+  /* --- 6. Forbidden / Toxic Items (LOCKED 3-Signal System) --- */
+  --pn-forbidden-bg: #FEE3E2;
+  --pn-forbidden-border: #D94848;
+  --pn-forbidden-badge: #DC2626;
+  --pn-forbidden-text: #991B1B;
+
+  /* --- 7. Mascot Coat / Breed Swatch Tokens --- */
+  --pn-coat-cat-siamese-base: #E8D8C3;
+  --pn-coat-cat-siamese-point: #5B4338;
+  --pn-coat-cat-orange-base: #F4A259;
+  --pn-coat-cat-orange-stripe: #D67A30;
+  --pn-coat-cat-calico-base: #FFFDF9;
+  --pn-coat-cat-calico-patch1: #E88B44;
+  --pn-coat-cat-calico-patch2: #3A3335;
+  --pn-coat-cat-black-base: #363238;
+  --pn-coat-cat-black-accent: #544E57;
+
+  --pn-coat-dog-shiba-base: #E69D53;
+  --pn-coat-dog-shiba-cream: #FFF4E2;
+  --pn-coat-dog-golden-base: #E9BC6F;
+  --pn-coat-dog-golden-ear: #C89347;
+  --pn-coat-dog-poodle-base: #D79E75;
+  --pn-coat-dog-poodle-shade: #B67D55;
+  --pn-coat-dog-thai-base: #B78459;
+  --pn-coat-dog-thai-mask: #4B382D;
+
+  /* --- 8. Typography, Radii & Elevation --- */
+  --pn-font-heading: 'Kodchasan', sans-serif;
+  --pn-font-body: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+
+  --pn-radius-card: 16px;
+  --pn-radius-sheet: 24px;
+  --pn-radius-pill: 9999px;
+
+  --pn-shadow-card: 0 4px 14px rgba(36, 16, 51, 0.06);
+  --pn-shadow-float: 0 10px 28px rgba(36, 16, 51, 0.14);
+}
+
+/* ==========================================================================
+   Reusable UI Components (Ready for Direct Drop-In)
+   ========================================================================== */
+
+.pn-icon-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 10px 10px;
+  border-radius: var(--pn-radius-card);
+  background: var(--card-bg, var(--pn-surface-cream));
+  border: 1.5px solid var(--card-border, var(--pn-border-subtle));
+  color: var(--pn-navy);
+  font-family: var(--pn-font-body);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pn-icon-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--pn-shadow-card);
+}
+
+.pn-icon-card__img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pn-icon-card__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* Forbidden Card (3-Signal Warning: Pink BG + Red Dashed Border + Top-Right Badge) */
+.pn-icon-card--forbidden {
+  background: var(--pn-forbidden-bg);
+  border: 1.5px dashed var(--pn-forbidden-border);
+  color: var(--pn-forbidden-text);
+}
+
+.pn-icon-card--forbidden::after {
+  content: "⊘";
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pn-forbidden-badge);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+}
+
+/* Semantic Energy Badges */
+.pn-energy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: var(--pn-radius-pill);
+  font-family: var(--pn-font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.pn-energy-badge--under {
+  background: var(--pn-status-under);
+  color: #FFFFFF;
+}
+
+.pn-energy-badge--optimal {
+  background: var(--pn-status-optimal);
+  color: #FFFFFF;
+}
+
+.pn-energy-badge--over {
+  background: var(--pn-status-over);
+  color: #FFFFFF;
+}

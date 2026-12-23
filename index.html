@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ชามนี้พอไหม</title>
-<meta name="claude:search" content="เครื่องคำนวณอาหารทำเองสำหรับสุนัขและแมว เลือกสัตว์ น้ำหนัก และช่วงวัย ใส่วัตถุดิบเป็นกรัมหรืออัตราส่วน แล้วดูพลังงานและสารอาหารเทียบ FEDIAF, AAFCO หรือ NRC หน้าสีเหลืองสด มีภาพหมาหรือแมววิเชียรมาศหลังชามผ่าครึ่งที่เติมตามสูตรจริง คล้าย pet diet calculator">
+<meta name="claude:search" content="เครื่องคำนวณอาหารทำเองสำหรับสุนัขและแมว เลือกสัตว์ น้ำหนัก และช่วงวัย ใส่วัตถุดิบเป็นกรัมหรืออัตราส่วน แล้วดูพลังงานและสารอาหารเทียบ FEDIAF, AAFCO หรือ NRC หน้าสีเหลืองสด มีภาพน้องหมาหรือแมวเลือกพันธุ์ได้ นั่งหลังชามที่มีวัตถุดิบตามสูตรจริงและแถบวัดพลังงาน ทำการ์ดรูปไว้แชร์ได้ คล้าย pet diet calculator">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Kodchasan:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,6 +16,7 @@
     <h1>ชามนี้พอไหม</h1>
     <div class="ask">
       <div class="seg" role="radiogroup" aria-label="ชนิดสัตว์"><button type="button" class="seg-b" data-sp="dog" role="radio">น้องหมา</button><button type="button" class="seg-b" data-sp="cat" role="radio">น้องแมว</button></div>
+      <label>ชื่อ <input id="petName" type="text" maxlength="24" placeholder="ไม่ใส่ก็ได้" autocomplete="off"></label>
       <label>หนัก <input id="bw" type="number" inputmode="decimal" min="0.2" max="100" step="0.1"> กก.</label>
       <select id="state" aria-label="ช่วงวัยและสภาวะ"></select>
       <label class="opt" id="f-age">อายุ (เดือน)<input id="ageMonths" type="number" inputmode="decimal" min="0.5" max="24" step="0.5"></label>
@@ -35,11 +37,11 @@
         <label class="opt chk" id="f-over"><input id="catOverweight" type="checkbox"> แมวท้วม (BCS มากกว่า 5 จาก 9)</label>
 <p class="energy-line" id="energyLine" style="grid-column:1/-1"></p></div></details>
   </div>
-  <div class="pic" id="scene"></div>
+  <div class="pic"><div id="scene"></div><div class="coats" id="coats" role="radiogroup" aria-label="เลือกหน้าตาน้อง"></div></div>
 </div></header>
 
 <main>
-<section class="band work"><div class="in">
+<section class="band work" id="work"><div class="in">
   <div id="foods">
     <div class="head"><h2>ในชามมีอะไรบ้าง</h2>
       <div class="seg" role="radiogroup" aria-label="วิธีใส่ปริมาณ"><button type="button" class="seg-b" data-input="grams" role="radio">กรัม</button><button type="button" class="seg-b" data-input="ratio" role="radio">อัตราส่วน</button></div></div>
@@ -53,6 +55,7 @@
     <div class="head"><h2>หยิบวัตถุดิบใส่ชาม</h2></div>
     <input id="search" type="search" placeholder="ค้นหา เช่น ไก่ ตับ ข้าว carrot" autocomplete="off" aria-label="ค้นหาวัตถุดิบ">
     <div class="chips" id="groups"></div>
+    <p class="ban-note" id="banNote" hidden>กลุ่มนี้เป็นพิษหรืออันตราย ใส่ได้เพื่อเช็กปริมาณที่น้องเผลอกินเท่านั้น</p>
     <ul class="pick" id="pick"></ul>
     <details class="mine" id="mineBox">
         <summary>เพิ่มวัตถุดิบของฉันเอง (ค่าต่อ 100 กรัม)</summary>
@@ -90,7 +93,7 @@
   <p class="small" id="modeNote"></p>
 </div></section>
 <section class="band"><div class="in">
-  <div class="tools"><p>เส้นตั้งในแต่ละแถบคือปริมาณที่ต้องการ 100%</p><div class="row-btns"><label class="chk"><input type="checkbox" id="chkFull"> แสดงค่าสูงสุดและหมายเหตุ</label><button type="button" id="btnCopy" class="ghost">คัดลอกผล</button><span class="small" id="copyMsg" role="status"></span></div></div>
+  <div class="tools"><p>เส้นตั้งในแต่ละแถบคือปริมาณที่ต้องการ 100%</p><div class="row-btns"><label class="chk"><input type="checkbox" id="chkFull"> แสดงค่าสูงสุดและหมายเหตุ</label><button type="button" id="btnCard">ทำรูปการ์ดไว้แชร์</button><button type="button" id="btnCopy" class="ghost">คัดลอกผล</button><span class="small" id="copyMsg" role="status"></span></div></div>
   <div id="table"></div>
   <p class="small" id="tableNote">พอ* = ถึงเกณฑ์แล้วแม้บางวัตถุดิบไม่มีข้อมูล · † = ค่ามาตรฐานยังไม่ได้เทียบต้นฉบับหรือมาจากแหล่งรอง · "ไม่มีข้อมูล" แปลว่าวัตถุดิบที่เลือกไม่มีค่านั้นในชุดข้อมูล ไม่ได้แปลว่าเป็นศูนย์</p>
 </div></section>
@@ -128,9 +131,11 @@
       <details><summary>รายการวัตถุดิบและแหล่งข้อมูล</summary><div id="srcList"></div></details>
     </div>
   </div>
-  <p class="small foot">รุ่น 2.0 · ข้อมูลอ้างอิงรวบรวมเมื่อ 20 ธันวาคม 2569 · ไฟล์ข้อมูลอยู่ใน data.js</p>
+  <p class="small foot">รุ่น 2.1 · ข้อมูลอ้างอิงรวบรวมเมื่อ 20 ธันวาคม 2569 · ไฟล์ข้อมูลอยู่ใน data.js</p>
 </div></section>
+<dialog id="card" aria-label="การ์ดชามนี้"><div class="card-in"><img id="cardImg" alt="การ์ดสรุปชามนี้"><div class="card-side"><h2>การ์ดของชามนี้</h2><p id="cardMsg" class="small" role="status"></p>
+<div class="row-btns"><a id="cardSave" class="btn" download="chamnee-por-mai.png">บันทึกรูป</a><button type="button" id="cardShare" class="ghost" hidden>แชร์</button><button type="button" id="cardClose" class="ghost">ปิด</button></div></div></div></dialog>
 <div class="dock off" id="dock" aria-hidden="true"></div>
-<script src="data.js"></script><script src="calc.js"></script><script src="scene.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="calc.js"></script><script src="icons.js"></script><script src="scene.js"></script><script src="share.js"></script><script src="app.js"></script>
 </body>
 </html>

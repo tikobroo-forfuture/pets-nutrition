@@ -21,7 +21,7 @@
     ['zinc', 'สังกะสี (มก.)', 'num'], ['copper', 'ทองแดง (มก.)', 'num'], ['selenium', 'ซีลีเนียม (มคก.)', 'num'], ['vit_a_iu', 'วิตามินเอ (IU)', 'num'],
     ['vit_d', 'วิตามินดี (IU)', 'num'], ['vit_e_iu', 'วิตามินอี (IU)', 'num'], ['taurine', 'ทอรีน (ก.)', 'num']];
   const DEFAULT = { species: 'dog', bw: 10, state: 'adult_neutered', ageMonths: 3, adultBw: null, targetBw: null, method: 'factor', factor: null,
-    customKcal: null, catOverweight: false, standard: 'FEDIAF2025', mode: 'daily', input: 'grams', meals: 2, items: [], group: 'all', q: '' };
+    customKcal: null, catOverweight: false, standard: 'FEDIAF2025', mode: 'daily', input: 'grams', meals: 2, items: [], group: 'all', q: '', name: '', coat: {} };
   const SAMPLE = [['fdc_171477', 130], ['jp_01168', 130], ['fdc_168449', 80], ['sr_01129', 50], ['fdc_170394', 40], ['fdc_171411', 5]].map(([id, g]) => ({ id, g, p: g / 40 }));
   const sample = () => SAMPLE.map(x => Object.assign({}, x));
   const LS = 'pn-calc-state-v1', LSM = 'pn-calc-mine-v1';
@@ -50,7 +50,7 @@
   }
   function syncPetForm() {
     document.querySelectorAll('[data-sp]').forEach(b => b.setAttribute('aria-checked', b.dataset.sp === S.species));
-    fillStates();
+    fillStates(); renderCoats(); $('petName').value = S.name || '';
     $('bw').value = S.bw ?? '';
     $('ageMonths').value = S.ageMonths ?? ''; $('adultBw').value = S.adultBw ?? ''; $('targetBw').value = S.targetBw ?? '';
     $('method').value = S.method; $('customKcal').value = S.customKcal ?? ''; $('catOverweight').checked = !!S.catOverweight;
@@ -95,7 +95,7 @@
       const k = C.foodKcal(it.food), kc = k == null ? null : k * it.g / 100;
       const warn = it.food.toxic ? ' warn' : '';
       const v = ratio ? (S.items[i].p ?? '') : it.g, step = ratio ? 1 : 10, u = ratio ? 'ส่วน' : 'กรัม';
-      return `<div class="it${warn}" data-i="${i}">${PNScene.swatch(it.food, "i" + i)}
+      return `<div class="it${warn}" data-i="${i}"><span class="sw" style="${tintCss(it.food)}">${PNScene.icon(it.food)}</span>
         <div><div class="it-name">${esc(it.food.name_th)}${it.food.toxic ? '<span class="badge red">อันตราย</span>' : ''}</div>
         <div class="it-sub">${itemSub(it, kc, i)}</div></div>
         <div class="it-g"><button type="button" data-d="-${step}" aria-label="ลด ${step} ${u}">−</button>
@@ -142,9 +142,11 @@
     const q = (S.q || '').trim().toLowerCase();
     const list = allFoods().filter(f => (S.group === 'all' || (S.group === 'mine' ? f.source === 'mine' : f.group === S.group))
       && (!q || (f.name_th + ' ' + (f.name_en || '')).toLowerCase().includes(q)));
-    $('pick').innerHTML = list.length ? list.map((f, i) => {
+    $('banNote').hidden = S.group !== 'warn';
+    $('pick').innerHTML = list.length ? list.map(f => {
       const k = C.foodKcal(f);
-      return `<li><button type="button" data-add="${esc(f.id)}">${PNScene.swatch(f, "p" + i)}<span>${esc(f.name_th)}${f.toxic ? '<span class="badge red">ห้ามให้</span>' : ''}</span><span class="k">${k == null ? '' : fmt(k) + ' kcal/100 ก.'}</span></button></li>`;
+      const b = f.name_th.replace(/^[^(]*\(?/, '').replace(/\)$/, '');
+      return `<li><button type="button" class="pn-icon-card${f.toxic ? ' pn-icon-card--forbidden' : ''}" style="${f.toxic ? '' : tintCss(f)}" data-add="${esc(f.id)}" title="${esc(f.name_th)}">${PNScene.icon(f)}<span class="pn-icon-card__label">${esc(PNScene.short(f))}</span>${f.toxic ? '<span class="no">ห้ามให้</span>' : ''}${b ? `<span class="pd">${esc(b)}</span>` : ''}<span class="k">${k == null ? '' : fmt(k) + ' kcal/100 ก.'}</span></button></li>`;
     }).join('') : '<li class="empty" style="padding:10px 12px">ไม่พบวัตถุดิบนี้ ลองคำอื่น หรือเพิ่มเป็นวัตถุดิบของฉันเอง</li>';
   }
 
@@ -160,6 +162,47 @@
     return last = { a, its, en, t, prof, rows, warns, cap: C.caPRange(prof) };
   }
 
+  const tintCss = f => { const t = PNScene.tint(f); return `--card-bg:${t.bg};--card-border:${t.border}`; };
+  const WARN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L23 21H1Z" fill="currentColor"/><path d="M12 9.5v5.5M12 18h.1" stroke="var(--pn-status-over)" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  const coat = () => { const set = PNScene.COATS[S.species], k = (S.coat || {})[S.species]; return set[k] ? k : Object.keys(set)[0]; };
+  const sceneArgs = r => { const pct = r.en.mer > 0 ? r.t.kcal / r.en.mer * 100 : 0; return { species: S.species, coat: coat(), pct, items: r.its, toxic: r.warns.length > 0,
+    label: (S.species === 'cat' ? 'แมว' : 'สุนัข') + 'กับชามอาหารที่มีพลังงาน ' + fmt(pct) + '% ของที่ต้องการ' }; };
+  function drawScene(r) { const el = $('scene'); PNScene.preload(S.species, coat()); el.innerHTML = PNScene.svg(Object.assign(sceneArgs(r), { compact: el.clientWidth < 520 })); }
+  function renderCoats() {
+    $('coats').innerHTML = Object.entries(PNScene.COATS[S.species]).map(([k, c]) => `<button type="button" role="radio" data-coat="${k}" aria-checked="${k === coat()}"><i>${PNScene.face(S.species, k)}</i>${c.th}</button>`).join('');
+  }
+  // pointing at an ingredient in the list or in the bowl highlights it in both places
+  function hot(i) {
+    $('scene').classList.toggle('dim', i != null);
+    $('scene').querySelectorAll('[data-i]').forEach(e => e.classList.toggle('hot', e.dataset.i === i));
+    document.querySelectorAll('#items .it').forEach(e => e.classList.toggle('hot', e.dataset.i === i));
+  }
+  // full-size pictures as data URIs, fetched once when the first card is made
+  const petReady = {};
+  const hdPets = b => petReady[b] = petReady[b] || new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'assets/pets-hd/' + b + '.js'; e.onload = () => ok(window.PN_PETS_HD); e.onerror = () => { delete petReady[b]; no(e); }; document.head.append(e); });
+  let hdReady = null;
+  const hdIcons = () => hdReady = hdReady || new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'assets/icons-hd.js'; e.onload = () => ok(window.PN_ICONS_HD); e.onerror = () => { hdReady = null; no(e); }; document.head.append(e); });
+  let cardUrl = null;
+  async function makeCard() {
+    const r = last || compute(), a = sceneArgs(r), st = PNScene.STATE(a.pct / 100), n = { ok: 0, near: 0, low: 0, over: 0 };
+    r.rows.forEach(x => { const k = x.status === 'ok_partial' ? 'ok' : x.status; if (k in n) n[k]++; });
+    const big = r.its.filter(i => i.g > 0).sort((x, y) => y.g - x.g), sp = S.species === 'cat' ? 'แมว' : 'หมา', key = a.toxic ? 'over' : st, T = PNScene.T;
+    $('cardMsg').textContent = 'กำลังวาดการ์ด'; $('cardImg').removeAttribute('src'); $('cardSave').removeAttribute('href'); $('cardShare').hidden = true; $('card').showModal();
+    try {
+      const [hd, pets] = await Promise.all([hdIcons(), hdPets(PNScene.breed(S.species, coat()))]);
+      const blob = await PNShare({ title: 'ชามของ' + (S.name && S.name.trim() ? ' ' + S.name.trim() : 'น้อง' + sp), sub: sp + ' ' + C.STATES[S.species][S.state].th.replace(/\s*\(.*/, '') + ' ' + fmt(r.a.bw) + ' กก.',
+        badge: a.toxic ? 'มีของห้ามให้' : { under: 'ยังขาด ', fit: 'พอดี ', over: 'เกินไป ' }[st] + Math.round(a.pct) + '%', tone: PNScene.TONE[key], toneInk: PNScene.ON[key],
+        scene: PNScene.svg(Object.assign(a, { bare: true, src: id => hd[id], petSrc: id => pets[id] })), items: big.slice(0, 6).map(i => ({ icon: hd[PNScene.iconId(i.food)], letter: PNScene.letter(i.food), tint: PNScene.tint(i.food), text: PNScene.cut(PNScene.short(i.food), 14) + ' ' + fmt(Math.round(i.g)) + ' ก.' })),
+        more: Math.max(0, big.length - 6), kcal: fmt(r.t.kcal), mer: fmt(r.en.mer), pct: a.pct, std: 'สารอาหารเทียบ ' + STD[S.standard],
+        counts: [['พอ', n.ok, T('status-optimal')], ['เกือบพอ', n.near, T('status-almost')], ['ขาด', n.low, T('status-over')], ['เกิน', n.over, T('status-excess-nutrient')]] });
+      if (cardUrl) URL.revokeObjectURL(cardUrl); cardUrl = URL.createObjectURL(blob);
+      $('cardImg').src = cardUrl; $('cardSave').href = cardUrl;
+      $('cardMsg').textContent = 'รูปขนาด 1080 × 1920 พอดีกับสตอรี ถ้าปุ่มบันทึกไม่ทำงาน ให้กดค้างหรือคลิกขวาที่รูป';
+      const file = new File([blob], 'chamnee-por-mai.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { $('cardShare').hidden = false; $('cardShare').onclick = () => navigator.share({ files: [file] }).catch(() => {}); }
+    } catch (e) { $('cardMsg').textContent = 'วาดการ์ดไม่สำเร็จในเบราว์เซอร์นี้ ลองเปิดด้วย Chrome หรือ Safari รุ่นใหม่'; }
+  }
+
   function renderEnergy(r) {
     const { en, t } = r, pct = en.mer > 0 ? t.kcal / en.mer * 100 : 0;
     const how = en.method === 'custom' ? 'ใส่เอง' : en.method === 'nrc' ? 'สูตร NRC: ' + en.formula : 'RER ' + fmt(en.rer) + ' × ' + en.factor;
@@ -167,10 +210,10 @@
     const say = !r.its.length ? 'ชามยังว่างอยู่ เลือกวัตถุดิบด้านล่างได้เลย' : tox ? 'มีของที่ไม่ควรให้อยู่ในชาม' : pct < 90 ? 'พลังงานยังขาดอีก ' + fmt(gap) + ' kcal'
       : pct <= 110 ? 'พลังงานพอดีสำหรับหนึ่งวัน' : 'พลังงานเกินไป ' + fmt(-gap) + ' kcal';
     $('gauge').innerHTML = `<div class="g-big"><span class="num-big">${fmt(t.kcal)}</span><span>จาก ${fmt(en.mer)} kcal ต่อวัน</span></div>
-      <p class="verdict"><b>${say}</b>${r.its.length ? ` · อาหาร ${fmt(t.grams)} กรัม${low ? ` · <a href="#result">สารอาหารยังขาด ${low} ตัว</a>` : ''}` : ''}</p>`;
-    PNScene.draw($('scene'), { species: r.a.species, pct, items: r.its, toxic: tox, label: (r.a.species === 'cat' ? 'แมว' : 'สุนัข') + 'มองชามอาหารที่มีพลังงาน ' + fmt(pct) + '% ของที่ต้องการ' });
+      <p class="verdict"><b class="pn-energy-badge pn-energy-badge--${!r.its.length ? 'none' : tox ? 'over' : { under: 'under', fit: 'optimal', over: 'over' }[PNScene.STATE(pct / 100)]}">${tox || pct > 110 ? WARN : ''}${say}</b>${r.its.length ? ` <span>อาหาร ${fmt(t.grams)} กรัม</span>${low ? ` <a href="#result">สารอาหารยังขาด ${low} ตัว</a>` : ''}` : ''}</p>`;
+    drawScene(r);
     $('sampleNote').hidden = isRatio() || JSON.stringify(S.items.map(x => [x.id, +x.g])) !== JSON.stringify(SAMPLE.map(x => [x.id, x.g]));
-    $('dock').innerHTML = `<b>${fmt(t.kcal)} / ${fmt(en.mer)} kcal</b><div class="g-bar"><i style="width:${Math.min(100, pct)}%"></i></div><b>${fmt(pct)}%</b>`;
+    $('dock').innerHTML = `<b>${fmt(t.kcal)} / ${fmt(en.mer)} kcal</b><div class="g-bar"><i style="width:${Math.min(100, pct)}%;background:${r.warns.length || pct > 110 ? 'var(--pn-status-over)' : pct < 90 ? 'var(--pn-status-under)' : 'var(--pn-status-optimal)'}"></i></div><b>${fmt(pct)}%</b>`;
     $('energyLine').innerHTML = `ต้องการพลังงานประมาณ <b>${fmt(en.mer)} kcal/วัน</b><br><span class="small">${esc(how)}${en.rerBw !== r.a.bw ? ' (RER คิดจากน้ำหนักเป้าหมาย ' + fmt(en.rerBw) + ' กก.)' : ''}</span>`
       + en.notes.map(n => `<br><span class="small">${esc(n)}</span>`).join('');
   }
@@ -345,7 +388,17 @@
       S.items = sc.map(it => ({ id: it.food.id, g: it.g })); update(true);
     };
     $('chkFull').onchange = e => $('table').classList.toggle('full', e.target.checked);
-    if (window.IntersectionObserver) new IntersectionObserver(e => $('dock').classList.toggle('off', e[0].isIntersecting)).observe($('gauge'));
+    if (window.IntersectionObserver) { // the floating bar shows only while editing the recipe, never over the hero or the results
+      const seen = {}, watch = new IntersectionObserver(es => { es.forEach(e => { seen[e.target.id || 'sum'] = e.isIntersecting; }); $('dock').classList.toggle('off', !(seen.work && !seen.gauge && !seen.sum)); });
+      [$('gauge'), $('work'), document.querySelector('.sum')].forEach(e => watch.observe(e));
+    }
+    if (window.ResizeObserver) { let was = $('scene').clientWidth < 520; const size = new ResizeObserver(() => { const now = $('scene').clientWidth < 520; if (now !== was) { was = now; drawScene(last); } }); size.observe($('scene')); }
+    $('petName').oninput = e => { S.name = e.target.value; save(); };
+    $('coats').onclick = e => { const b = e.target.closest('[data-coat]'); if (!b) return; S.coat = Object.assign({}, S.coat, { [S.species]: b.dataset.coat }); save(); renderCoats(); drawScene(last); $('coats').querySelector('[aria-checked=true]').focus(); };
+    const over = (el, sel) => { el.onpointerover = e => { const t = e.target.closest(sel); hot(t ? t.dataset.i : null); }; el.onpointerleave = e => { if (e.pointerType === 'mouse') hot(null); }; };
+    over($('scene'), '[data-i]'); over($('items'), '.it');
+    $('items').addEventListener('focusin', e => { const t = e.target.closest('.it'); if (t) hot(t.dataset.i); }); $('items').addEventListener('focusout', () => hot(null));
+    $('btnCard').onclick = makeCard; $('cardClose').onclick = () => $('card').close(); $('card').onclick = e => { if (e.target === $('card')) $('card').close(); };
     $('btnMineSave').onclick = saveMine;
     $('btnMineCopy').onclick = () => { navigator.clipboard?.writeText($('mineJson').value).then(() => $('mineIo').textContent = 'คัดลอกแล้ว', () => { $('mineJson').select(); $('mineIo').textContent = 'คัดลอกไม่ได้ ให้กดค้างที่ข้อความแล้วคัดลอกเอง'; }); };
     $('btnMineImport').onclick = () => {

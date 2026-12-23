@@ -1,100 +1,144 @@
-/* The illustration: a pet behind a cut-open bowl. Bowl level = % of daily energy, layers = share of grams. */
+/* Illustrations: the pet, the bowl, food pieces and the energy gauge. Theme colours are written into the SVG as values so the share card can reuse it. */
 {
-  const COL = [ // [name pattern, colour, needs light text]
-    [/แครอท/, '#f58a2c'], [/ฟักทอง/, '#f2a31f'], [/มะละกอ/, '#f47b45'], [/มันเทศ/, '#c9764f'], [/มันฝรั่ง/, '#f0d98c'], [/บรอกโคลี|ผักโขม|ปวยเล้ง|บกฉ่อย/, '#5fa648'],
-    [/กะหล่ำ/, '#bcd98a'], [/สาหร่าย/, '#2f5d43', 1], [/กล้วย/, '#ffe27a'], [/แอปเปิ้ล/, '#e4604e'], [/ข้าวกล้อง|ข้าวโอ๊ต/, '#cfa676'], [/ข้าว/, '#f7f1e3'],
-    [/ไข่แดง/, '#ffb52e'], [/ไข่/, '#ffe08a'], [/โยเกิร์ต/, '#fdf8ee'], [/แซลมอน|กุ้ง/, '#ff9a7a'], [/ตับ|หัวใจ|กึ๋น/, '#8a3038', 1], [/วัว/, '#a8503f', 1], [/หมู/, '#eba08f'],
-    [/ไก่|เป็ด/, '#eec39a'], [/ช็อกโกแลต|กาแฟ/, '#4a2a1c', 1], [/หัวหอม|กระเทียม/, '#e3d3e6'], [/องุ่น|ลูกเกด/, '#6d3f86', 1]];
-  const GRP = { meat: ['#d98a6c'], organ: ['#8a3038', 1], fish: ['#b9c4cf'], egg: ['#ffe08a'], grain: ['#f0dfb8'], veg: ['#74b356'], fruit: ['#f08a5a'], oil: ['#ffd23a'], supp: ['#e6e3ea'], warn: ['#d9342b', 1], mine: ['#a9c8e8'] };
-  const look = f => { const c = COL.find(c => c[0].test(f.name_th)); return f.group === 'oil' ? ['#ffd23a'] : c ? [c[1], c[2]] : GRP[f.group] || ['#ccc']; };
-  const D = 'rgb(60 20 10 / .16)', L = 'rgb(255 255 255 / .38)';
-  const TEX = { // small food textures by group
-    grain: `<g fill="${D}"><ellipse cx="9" cy="9" rx="6" ry="2.4" transform="rotate(25 9 9)"/><ellipse cx="27" cy="16" rx="6" ry="2.4" transform="rotate(-30 27 16)"/><ellipse cx="13" cy="27" rx="6" ry="2.4" transform="rotate(-10 13 27)"/><ellipse cx="32" cy="32" rx="5" ry="2.2" transform="rotate(50 32 32)"/></g>`,
-    veg: `<rect x="4" y="5" width="13" height="11" rx="2" fill="${L}" transform="rotate(12 10 10)"/><rect x="22" y="20" width="13" height="11" rx="2" fill="${D}" transform="rotate(-14 28 25)"/>`,
-    meat: `<path d="M3 12q8-9 17-2t14-3" fill="none" stroke="${L}" stroke-width="4" stroke-linecap="round"/><path d="M6 30q9 7 16-1t13 2" fill="none" stroke="${D}" stroke-width="4" stroke-linecap="round"/>`,
-    fish: `<path d="M4 6q9 7 0 15M18 4q10 9 0 19M31 12q8 8 0 16" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/><path d="M10 28q9 4 14 8" fill="none" stroke="${D}" stroke-width="3" stroke-linecap="round"/>`,
-    egg: `<circle cx="12" cy="13" r="7" fill="#ffb52e" opacity=".75"/><circle cx="30" cy="29" r="5" fill="#ffb52e" opacity=".6"/>`
-  };
-  TEX.fruit = TEX.veg; TEX.organ = TEX.meat; TEX.warn = TEX.mine = TEX.veg;
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-  const pat = (id, f) => `<pattern id="${id}" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="${look(f)[0]}"/>${TEX[f.group] || ''}</pattern>`;
-  const both = s => s + `<g transform="translate(600) scale(-1 1)">${s}</g>`;
+  // every colour comes from theme.css
+  const css = getComputedStyle(document.documentElement), T = n => css.getPropertyValue('--pn-' + n).trim() || '#888888';
+  const NAVY = T('navy');
 
-  const HEAD = 'M300 84C376 84 418 134 418 204C418 282 366 344 300 344C234 344 182 282 182 204C182 134 224 84 300 84Z';
-  function dog(m) {
-    const ear = m === 'sad' ? 8 : m === 'alarm' ? -16 : 0, down = m === 'alarm' ? 0 : m === 'sad' ? -3 : 6;
-    return `<path d="M462 380C540 360 566 290 540 236C526 208 494 222 504 246" fill="none" stroke="#5d2f1c" stroke-width="30" stroke-linecap="round"/>
-      <path d="M118 440C112 320 190 262 300 262S488 320 482 440Z" fill="#6e3a24"/>
-      ${both(`<path d="M214 112C166 78 120 112 122 176C124 226 146 262 168 254C190 246 188 206 206 172Z" fill="#46200f" transform="rotate(${-ear} 206 120)"/>`)}
-      <path d="${HEAD}" fill="#83482d"/><path d="M300 84C376 84 418 134 418 204C418 282 366 344 300 344C372 300 384 160 300 84Z" fill="#6e3a24"/>
-      <path d="M300 96C322 96 318 150 326 190C336 214 376 236 376 280C376 320 342 344 300 344S224 320 224 280C224 236 264 214 274 190C282 150 278 96 300 96Z" fill="#fff3e2"/>
-      <path d="M326 190C336 214 376 236 376 280C376 320 342 344 300 344C350 322 356 250 326 190Z" fill="#efd9bf"/>
-      ${both(`<ellipse cx="240" cy="${m === 'sad' ? 152 : 146}" rx="15" ry="8" fill="#c98552" transform="rotate(${m === 'sad' ? -28 : -8} 240 150)"/>`)}
-      ${both(m === 'full' ? '<path d="M222 200q20-20 40 0" fill="none" stroke="#24110a" stroke-width="8" stroke-linecap="round"/>'
-        : `<circle cx="242" cy="196" r="${m === 'alarm' ? 23 : 21}" fill="#fff"/><circle cx="${244}" cy="${196 + down}" r="${m === 'alarm' ? 11 : 16}" fill="#24110a"/>`)}
-      ${m === 'full' ? '' : [250, 362].map(x => `<circle cx="${x}" cy="${189 + down}" r="5.5" fill="#fff"/>`).join('')}
-      <path d="M268 232C268 216 332 216 332 232C332 250 314 262 300 262S268 250 268 232Z" fill="#24110a"/><ellipse cx="289" cy="229" rx="10" ry="4" fill="#8d7468"/>
-      ${mouth(m, 262)}`;
-  }
-  function cat(m) {
-    const down = m === 'alarm' ? 0 : m === 'sad' ? -3 : 5, ear = m === 'sad' ? 12 : m === 'alarm' ? 16 : 0;
-    return `<path d="M470 390C560 350 556 270 532 214C520 184 540 158 562 170" fill="none" stroke="#4b3029" stroke-width="26" stroke-linecap="round"/>
-      <path d="M126 440C122 326 196 268 300 268S478 326 474 440Z" fill="#ecd9bd"/>
-      ${both(`<g transform="rotate(${-ear} 220 130)"><path d="M184 176C168 120 168 70 180 42C214 56 252 84 270 112Z" fill="#4b3029"/><path d="M196 140C188 108 188 88 194 72C214 84 232 98 244 112Z" fill="#d9948c"/></g>`)}
-      <path d="M300 92C384 92 430 146 430 214C430 290 372 344 300 344S170 290 170 214C170 146 216 92 300 92Z" fill="#fbeed8"/>
-      <path d="M300 92C384 92 430 146 430 214C430 290 372 344 300 344C380 300 392 160 300 92Z" fill="#ecd9bd"/>
-      <path d="M300 128C330 128 338 160 352 180C376 214 370 300 336 324C314 338 286 338 264 324C230 300 224 214 248 180C262 160 270 128 300 128Z" fill="#6b4639"/>
-      <path d="M300 200C330 200 352 240 346 282C340 316 320 332 300 332S260 316 254 282C248 240 270 200 300 200Z" fill="#4b3029"/>
-      ${both(m === 'full' ? '<path d="M216 214q22-20 44 0" fill="none" stroke="#1c0f0b" stroke-width="8" stroke-linecap="round"/>'
-        : `<g transform="rotate(10 238 208)"><path d="M208 208C218 184 258 184 270 210C258 232 218 232 208 208Z" fill="#fff"/><circle cx="240" cy="${206 + down / 2}" r="19" fill="#3aa0e8"/><ellipse cx="240" cy="${206 + down / 2}" rx="${m === 'alarm' ? 4 : 10}" ry="16" fill="#1c0f0b"/></g>`)}
-      ${m === 'full' ? '' : [247, 367].map(x => `<circle cx="${x}" cy="${200 + down / 2}" r="5" fill="#fff"/>`).join('')}
-      <path d="M284 252h32c0 10-10 18-16 18s-16-8-16-18Z" fill="#e79a94"/>${mouth(m, 270, '#f3dcc6')}
-      ${both('<path d="M236 276L130 262M236 288L126 292M238 299L138 322" stroke="#fff" stroke-width="3" stroke-linecap="round"/>')}`;
-  }
-  function mouth(m, y, c = '#24110a') {
-    const s = `fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"`;
-    if (m === 'sad') return `<path d="M300 ${y}v12M278 ${y + 26}q22-20 44 0" ${s}/>`;
-    if (m === 'alarm') return `<ellipse cx="300" cy="${y + 26}" rx="13" ry="16" fill="#8d1f2a" stroke="${c}" stroke-width="5"/>`;
-    return (m === 'happy' ? `<path d="M280 ${y + 16}v26a20 20 0 0 0 40 0v-26Z" fill="#f2687c"/><path d="M300 ${y + 22}v20" stroke="#c9445c" stroke-width="4" stroke-linecap="round"/>` : '')
-      + `<path d="M300 ${y}v12q-18 20-38 4M300 ${y + 12}q18 20 38 4" ${s}/>`;
-  }
-
-  window.PNScene = {
-    look,
-    // a small textured swatch that matches the layer in the bowl
-    swatch: (f, id) => `<svg class="sw" viewBox="0 0 40 40" aria-hidden="true"><defs>${pat('s-' + id, f)}</defs><rect width="40" height="40" fill="url(#s-${id})"/></svg>`,
-    draw(el, { species, pct, items, toxic, label }) {
-      const p = Math.max(0, pct / 100), m = toxic ? 'alarm' : p < .9 ? 'sad' : p <= 1.1 ? 'happy' : 'full';
-      const B = 520, mid = B - Math.min(p, 1.45) * 172, total = items.reduce((s, i) => s + i.g, 0);
-      const top = x => { const k = (x - 300) / 180; return p <= 1 ? mid : Math.min(348, 348 - (348 - mid) * (1 - k * k * 1.15)); };
-      let acc = 0, layers = '', names = '', defs = '';
-      const line = (f, i) => { let d = []; for (let x = 116; x <= 484; x += 16) d.push(x + ' ' + (B - (B - top(x)) * f + (f > 0 ? Math.sin(x / 31 + i * 2.1) * 3.5 : 6)).toFixed(1)); return d; };
-      if (total > 0 && p > 0) items.forEach((it, i) => {
-        if (!(it.g > 0)) return;
-        const a = acc / total; acc += it.g; const b = acc / total, lo = line(a, i - 1), hi = line(b, i);
-        defs += pat('L' + i, it.food);
-        layers += `<path d="M${lo.join('L')}L${hi.reverse().join('L')}Z" fill="url(#L${i})"/>`;
-        const h = (B - mid) * (b - a), y = B - (B - mid) * (a + b) / 2 + 6, dark = look(it.food)[1];
-        if (h > 25) {
-          let n = it.food.name_th.replace(/\s*\(.*/, ''); if (n.length > 20) n = n.slice(0, 19) + '…';
-          names += `<text x="300" y="${y.toFixed(0)}" fill="${dark ? '#fff' : '#2a130b'}" stroke="${look(it.food)[0]}" stroke-width="7" paint-order="stroke" stroke-linejoin="round">${esc(n)} ${Math.round(it.g).toLocaleString('th-TH')} ก.</text>`;
-        }
-      });
-      const paw = species === 'cat' ? '#4b3029' : '#fff3e2', toe = species === 'cat' ? '#2b1813' : '#cfae8c';
-      el.innerHTML = `<svg viewBox="22 30 580 536" role="img" aria-label="${esc(label)}">
-        <defs>${defs}<clipPath id="inside"><path d="M118 200H482V336C478 440 440 520 384 520H216C160 520 122 440 118 336Z"/></clipPath></defs>
-        ${species === 'cat' ? cat(m) : dog(m)}
-        <path d="M94 336C98 470 146 548 204 548H396C454 548 502 470 506 336Z" fill="var(--bowl)"/>
-        <path d="M424 540C470 510 502 440 506 336H482C478 440 440 520 384 520Z" fill="var(--bowl-d)"/>
-        <path d="M118 336C122 440 160 520 216 520H384C440 520 478 440 482 336Z" fill="#fff"/><path d="M118 336C122 440 160 520 216 520H262C196 500 160 420 156 336Z" fill="#dfe4f7"/>
-        <g clip-path="url(#inside)">${layers}</g>
-        <path d="M112 348H488" stroke="${p > .97 ? '#fff' : '#2137b5'}" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
-        <g font-size="19" font-weight="600" text-anchor="middle">${names}</g>
-        <rect x="190" y="544" width="220" height="24" rx="6" fill="var(--bowl-d)"/>
-        <rect x="80" y="322" width="44" height="26" rx="13" fill="var(--bowl)"/><rect x="476" y="322" width="44" height="26" rx="13" fill="var(--bowl-d)"/>
-        ${[142, 392].map(x => `<rect x="${x - 26}" y="300" width="${72}" height="52" rx="26" fill="${paw}"/><path d="M${x} 330v18M${x + 20} 330v18" stroke="${toe}" stroke-width="5" stroke-linecap="round"/>`).join('')}
-        <text x="72" y="342" text-anchor="end" font-size="19" font-weight="700" fill="var(--hink)">พอดี</text>
-      </svg>`;
-    }
+  // ---------- ingredient pictures (assets/icons, chosen per food in icons.js) ----------
+  // id: [card tint token, width in the bowl, optional crop of the picture for the bowl: clip path, centre x, centre y, crop width]
+  // foods drawn in a dish, scoop or bottle are cropped so the bowl shows only the food
+  const DROP = [22, 'M172 148C182 168 197 184 196 200C194 216 184 223 173 223C160 223 151 214 150 200C150 184 164 170 172 148Z', 173, 188, 46];
+  const POWDER = [44, 'M39 124C56 112 74 90 87 88C102 92 116 112 135 124C130 140 108 146 87 146C64 146 44 138 39 124Z', 87, 118, 96];
+  const ICONS = {
+    chicken_breast: ['cat-poultry', 82], grilled_chicken_breast: ['cat-poultry', 80], raw_chicken_breast: ['cat-poultry', 78], chicken_thigh: ['cat-poultry', 80], raw_chicken_thigh: ['cat-poultry', 78],
+    roast_chicken: ['cat-poultry', 74], minced_chicken: ['cat-poultry', 78], duck: ['cat-poultry', 80], raw_duck: ['cat-poultry', 78],
+    pork: ['cat-meat', 78], raw_pork: ['cat-meat', 78], minced_pork: ['cat-meat', 78], raw_minced_pork: ['cat-meat', 78], minced_beef: ['cat-meat', 78], raw_minced_beef: ['cat-meat', 78],
+    chicken_liver: ['cat-organ', 74], gizzard: ['cat-organ', 72], chicken_heart: ['cat-organ', 72], beef_pork_liver: ['cat-organ', 78], raw_beef_pork_liver: ['cat-organ', 78],
+    salmon: ['cat-fish-warm', 76], raw_salmon: ['cat-fish-warm', 76], tuna: ['cat-fish-warm', 78], canned_tuna: ['cat-fish-warm', 76], shrimp: ['cat-fish-warm', 74],
+    mackerel: ['cat-fish-cool', 104], saba_fillet: ['cat-fish-cool', 86], raw_saba: ['cat-fish-cool', 86], sardine: ['cat-fish-cool', 86], white_fish: ['cat-fish-cool', 82], raw_white_fish: ['cat-fish-cool', 82],
+    boiled_egg: ['cat-egg-dairy', 62], raw_egg: ['cat-egg-dairy', 72], egg_yolk: ['cat-egg-dairy', 50, 'M61 122C64 98 92 81 128 81C164 81 192 98 194 122C194 134 188 144 183 150C174 156 160 150 150 152C142 156 136 160 128 160C118 160 110 148 96 146C86 142 80 146 74 144C66 138 61 130 61 122Z', 128, 120, 133],
+    yogurt: ['cat-egg-dairy', 70, 'M50 120C50 104 76 98 104 86C118 96 126 108 124 122C118 140 58 142 50 120Z', 88, 114, 76],
+    steamed_rice: ['cat-carb', 84, 'M42 108C40 78 72 48 125 46C178 46 210 82 213 108C204 128 165 139 128 139C85 139 50 130 42 108Z', 128, 94, 172],
+    brown_rice: ['cat-carb', 84, 'M44 112C52 84 88 46 128 44C168 46 206 84 212 114C200 136 165 146 128 146C90 146 54 134 44 112Z', 128, 95, 168],
+    oatmeal: ['cat-carb', 84, 'M44 108C50 90 74 70 100 66C130 64 160 66 176 72C200 82 212 96 213 112C200 132 165 141 128 142C90 141 56 130 44 108Z', 128, 104, 169],
+    potato: ['cat-tuber', 76], sweet_potato: ['cat-tuber', 78], pumpkin: ['cat-veg-warm', 78], carrot: ['cat-veg-carrot', 78], raw_carrot: ['cat-veg-carrot', 76],
+    broccoli: ['cat-veg-green', 62], spinach: ['cat-veg-green', 62], komatsuna: ['cat-veg-green', 64], bok_choy: ['cat-veg-green', 64], cabbage: ['cat-veg-green', 70], seaweed: ['cat-veg-green', 76],
+    apple: ['cat-fruit', 66], banana: ['cat-fruit', 72], papaya: ['cat-fruit', 72],
+    fish_oil: ['cat-oil', ...DROP], soybean_oil: ['cat-oil', ...DROP], corn_oil: ['cat-oil', ...DROP], safflower_oil: ['cat-oil', ...DROP], coconut_oil: ['cat-oil', ...DROP], cod_liver_oil: ['cat-oil', ...DROP],
+    calcium_mineral: ['cat-mineral', ...POWDER], eggshell_powder: ['cat-mineral', ...POWDER],
+    forbidden_garlic: ['forbidden', 60], forbidden_chocolate: ['forbidden', 72], forbidden_grapes: ['forbidden', 68], forbidden_onion: ['forbidden', 66], forbidden_raisins: ['forbidden', 66],
+    forbidden_macadamia: ['forbidden', 66], forbidden_coffee_tea: ['forbidden', 60], forbidden_xylitol: ['forbidden', 72], forbidden_alcohol: ['forbidden', 64], forbidden_raw_dough: ['forbidden', 70]
   };
+  const SPRINKLED = { 'cat-oil': 'fish_oil', 'cat-mineral': 'calcium_mineral' }; // drops and powder come from these two pictures
+  const iconId = f => { const id = window.PN_ICONS[f.id]; return ICONS[id] ? id : null; };
+  const tint = f => { const id = iconId(f), t = f.toxic ? 'forbidden' : id ? ICONS[id][0] : 'cat-mineral'; return { bg: T(t + '-bg'), border: T(t + '-border') }; };
+  const FILE = id => 'assets/icons/webp/' + id + '.webp';
+  const letter = f => (f.name_th.match(/[ก-ฮa-z0-9]/i) || ['?'])[0];
+  const icon = f => { const id = iconId(f); return id ? `<img class="pn-icon-card__img" src="${FILE(id)}" width="64" height="64" alt="" loading="lazy">` : `<span class="pn-icon-card__img ltr" aria-hidden="true">${esc(letter(f))}</span>`; };
+  // one piece for the bowl, centred on 0,0
+  const piece = (f, i, src) => {
+    const id = iconId(f), t = tint(f);
+    if (!id) return `<circle r="21" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/><text y="8" text-anchor="middle" font-size="24" font-weight="700" fill="${NAVY}">${esc(letter(f))}</text>`;
+    const [, w, clip, cx = 128, cy = 128, cw = 200] = ICONS[id], z = w / cw;
+    return `${clip ? `<clipPath id="k${i}"><path d="${clip}"/></clipPath>` : ''}<g transform="scale(${z.toFixed(3)}) translate(${-cx} ${-cy})"><image href="${src(SPRINKLED[ICONS[id][0]] || id)}" width="256" height="256"${clip ? ` clip-path="url(#k${i})"` : ''}/></g>`;
+  };
+  const short = f => f.name_th.replace(/\s*\(.*/, '');
+
+  // ---------- pets (assets/pets): four faces and a pair of paws per breed, all drawn to the same layout ----------
+  const COATS = {
+    dog: { beagle: { th: 'บีเกิล' }, shiba: { th: 'ชิบะ' }, golden: { th: 'โกลเด้น' }, poodle: { th: 'พุดเดิ้ล' }, thai: { th: 'หมาไทย' } },
+    cat: { siam: { th: 'วิเชียรมาศ' }, orange: { th: 'ลายส้ม' }, calico: { th: 'สามสี' }, black: { th: 'สีดำ' } }
+  };
+  const FACE = { under: 'sad', fit: 'happy', over: 'shocked', alarm: 'alarmed' };
+  const breed = (species, coat) => species + '_' + (COATS[species][coat] ? coat : Object.keys(COATS[species])[0]);
+  const PET_FILE = id => 'assets/pets/' + id + '.webp';
+  const face = (species, coat) => `<img src="${PET_FILE(breed(species, coat) + '_happy')}" alt="">`;
+  const kept = {}; // holds the pictures of the chosen breed so a change of face shows at once
+  const preload = (species, coat) => { const b = breed(species, coat); if (!kept[b]) kept[b] = [...Object.values(FACE), 'paws'].map(f => { const i = new Image(); i.src = PET_FILE(b + '_' + f); return i; }); };
+  const PET = 471; // drawn size of the 512-unit picture
+  // the bowl hides all but the tip of a cat's tail, which then looks like a stray blob, so it is cut away
+  const petBody = (b, m, src) => `${/^cat/.test(b) ? '<clipPath id="pn-tail"><path d="M0 -40H640V232H456V440H0Z"/></clipPath>' : ''}<image${/^cat/.test(b) ? ' clip-path="url(#pn-tail)"' : ''} href="${src(b + '_' + FACE[m])}" x="${320 - PET / 2}" y="-31" width="${PET}" height="${PET}"/>`;
+  // the two paws are one picture; each half is moved out to its own spot on the far rim
+  const petPaws = (b, src) => [[0, 190], [256, 450]].map(([x, cx]) => `<svg x="${cx - 64}" y="154" width="128" height="256" viewBox="${x} 0 256 512"><image href="${src(b + '_paws')}" width="512" height="512"/></svg>`).join('');
+
+  // ---------- the bowl ----------
+  const CX = 320, CY = 352, RX = 204, RY = 72;
+  const STATE = p => p < .9 ? 'under' : p <= 1.1 ? 'fit' : 'over';
+  const TONE = { under: T('status-under'), fit: T('status-optimal'), over: T('status-over') }, ON = { under: NAVY, fit: NAVY, over: T('surface-white') };
+  const wide = (s, z) => s.replace(/[ัิ-ฺ็-๎]/g, '').length * z * .57;
+  const small = x => x.k && ICONS[x.k][0] in SPRINKLED;
+  function foodLayer(items, p, src) {
+    const live = items.map((it, i) => ({ f: it.food, g: it.g, i, k: iconId(it.food), t: tint(it.food) })).filter(x => x.g > 0);
+    const main = live.filter(x => !small(x)), tiny = live.filter(x => small(x));
+    const q = Math.min(p, 1), k = p <= 1 ? .5 + .42 * q : .94 + Math.min(.08, (p - 1) * .08), lift = p <= 1 ? 12 + 26 * q : 38 + Math.min(62, (p - 1) * 62), cy = CY + (1 - q) * 20;
+    const sum = main.reduce((s, x) => s + x.g, 0) || 1, sh = main.map(x => Math.max(.085, x.g / sum)), tot = sh.reduce((a, b) => a + b, 0) || 1;
+    let acc = 0; const lim = sh.map(s => acc += s / tot), pts = [], n = {};
+    let row = 0;
+    for (let v = -RY * k; v <= RY * k; v += 19, row++) for (let u = -RX * k + (row % 2) * 27; u <= RX * k; u += 54) {
+      const r = Math.hypot(u / (RX * k), v / (RY * k)); if (r > 1) continue;
+      const h = Math.abs(Math.sin(u * 12.9 + v * 78.2) * 43758.5) % 1, t = (Math.atan2(v / RY, u / RX) / (2 * Math.PI) + .5 + (h - .5) * .035 + 1) % 1;
+      pts.push({ x: CX + u + (h - .5) * 8, y: cy + v - lift * (1 - r * r), t, h, r });
+    }
+    pts.forEach((z, j) => {
+      z.o = main.length ? main[Math.max(0, lim.findIndex(l => z.t <= l + 1e-9))] : null;
+      const e = tiny.length && j % 6 === 3 ? tiny[(j / 6 | 0) % tiny.length] : null; if (e && z.o) z.top = e; else if (e) z.o = e;
+    });
+    let base = '', out = '';
+    const put = (x, z, s) => { (n[x.i] = n[x.i] || []).push(z); return `<g data-i="${x.i}"><use href="#f${x.i}" transform="translate(${z.x.toFixed(1)} ${z.y.toFixed(1)}) rotate(${((z.h - .5) * 26).toFixed(0)}) scale(${s})"/></g>`; };
+    pts.forEach(z => {
+      const x = z.o; if (!x) return;
+      base += `<ellipse data-i="${x.i}" cx="${z.x.toFixed(1)}" cy="${(z.y + 5).toFixed(1)}" rx="36" ry="20" fill="${x.t.border}"/>`;
+      out += put(x, z, 1);
+      if (z.top) out += put(z.top, { ...z, y: z.y - 8 }, 1);
+    });
+    const spill = p > 1.3 && main.length ? [[72, 512], [574, 512]].map(([x, y], j) => `<g data-i="${main[j % main.length].i}"><use href="#f${main[j % main.length].i}" transform="translate(${x} ${y}) rotate(${j * 20 - 10}) scale(.7)"/></g>`).join('') : '';
+    const anchors = live.map(x => { const a = n[x.i] || [{ x: CX, y: CY }], mx = a.reduce((s, z) => s + z.x, 0) / a.length, my = a.reduce((s, z) => s + z.y, 0) / a.length;
+      const b = a.reduce((b, z) => Math.hypot(z.x - mx, z.y - my) < Math.hypot(b.x - mx, b.y - my) ? z : b); return { ...x, x: b.x, y: b.y }; });
+    return { base, out, spill, anchors, defs: live.map(x => `<g id="f${x.i}">${piece(x.f, x.i, src)}</g>`).join('') };
+  }
+  function labels(anchors, compact) {
+    const z = compact ? 27 : 19, H = z * 1.8, slot = { L: compact ? [250, 196, 142, 470, 526, 580] : [252, 212, 172, 132, 462, 502, 542, 580], R: [] }; slot.R = slot.L.slice();
+    const order = anchors.slice().sort((a, b) => b.g - a.g), max = compact ? 5 : 8;
+    return order.map((a, j) => {
+      const t = compact ? cut(short(a.f), 12) : cut(short(a.f), 17) + ' ' + Math.round(a.g).toLocaleString('th-TH') + ' ก.', w = wide(t, z) + z * 1.5;
+      let side = a.x < CX ? 'L' : 'R', s = slot[side], shown = j < max, y, x;
+      if (shown) { const up = a.y < CY - 10; const c = s.filter(v => (v < 300) === up); y = (c.length ? c : s)[0]; s.splice(s.indexOf(y), 1); x = side === 'L' ? 4 : 640 - w; if (y == null) shown = false; }
+      if (!shown) { x = Math.max(4, Math.min(636 - w, a.x - w / 2)); y = a.y - 48; }
+      const ex = side === 'L' ? x + w : x;
+      return `<g class="lab${shown ? '' : ' tip'}" data-i="${a.i}">${shown ? `<path d="M${ex.toFixed(0)} ${y}L${a.x.toFixed(0)} ${a.y.toFixed(0)}" stroke="${T('navy')}" stroke-width="5" opacity=".28"/><path d="M${ex.toFixed(0)} ${y}L${a.x.toFixed(0)} ${a.y.toFixed(0)}" stroke="#fff" stroke-width="2.4"/><circle cx="${a.x.toFixed(0)}" cy="${a.y.toFixed(0)}" r="5.5" fill="#fff" stroke="${T('navy')}" stroke-width="1.6"/>` : ''}
+        <rect x="${x.toFixed(0)}" y="${(y - H / 2).toFixed(0)}" width="${w.toFixed(0)}" height="${H.toFixed(0)}" rx="${(H / 2).toFixed(0)}" fill="#fff" stroke="${T('navy')}" stroke-opacity=".18" stroke-width="1.5"/><text x="${(x + w / 2).toFixed(0)}" y="${(y + z * .34).toFixed(0)}" font-size="${z}" font-weight="600" text-anchor="middle" fill="${T('navy')}">${esc(t)}</text></g>`;
+    }).join('');
+  }
+  const cut = (s, n) => { const a = [...s]; let w = 0, r = ''; for (const c of a) { if (!/[ัิ-ฺ็-๎]/.test(c)) w++; if (w > n) return r + '…'; r += c; } return r; };
+  function gauge(p, st, toxic, compact) {
+    const Y = v => 500 - 350 * Math.min(1.5, v) / 1.5, y = Y(p), c = TONE[st], z = compact ? 26 : 20, w = compact ? 86 : 66, gap = Math.abs(y - Y(1)) > z * 1.5;
+    return `<g font-weight="700" font-size="${z}"><rect x="672" y="134" width="44" height="382" rx="22" fill="#fff" stroke="${T('navy')}" stroke-opacity=".2" stroke-width="2"/>
+      <rect x="683" y="146" width="22" height="358" rx="11" fill="${T('border-subtle')}"/><rect x="683" y="${(y - 4).toFixed(0)}" width="22" height="${(508 - y).toFixed(0)}" rx="11" fill="${c}"/>
+      ${[0, .25, .5, .75, 1.25, 1.5].map(v => `<path d="M716 ${Y(v)}h8" stroke="${T('navy')}" stroke-opacity=".45" stroke-width="2"/>`).join('')}
+      <path d="M668 ${Y(1)}h58" stroke="${T('navy')}" stroke-width="4" stroke-linecap="round"/>${gap ? `<text x="732" y="${Y(1) + z * .34}" fill="var(--hink,${T('navy')})">พอดี</text>` : ''}
+      <path d="M720 ${y}l12-9v18z" fill="${c}"/><rect x="730" y="${y - z * .85}" width="${w}" height="${z * 1.7}" rx="9" fill="${c}"/><text x="${730 + w / 2}" y="${y + z * .35}" text-anchor="middle" fill="${ON[st]}">${Math.round(p * 100).toLocaleString('th-TH')}%</text></g>`;
+  }
+  const star = (x, y, r) => `<path d="M${x} ${y - r}Q${x + r * .16} ${y - r * .16} ${x + r} ${y}Q${x + r * .16} ${y + r * .16} ${x} ${y + r}Q${x - r * .16} ${y + r * .16} ${x - r} ${y}Q${x - r * .16} ${y - r * .16} ${x} ${y - r}Z" fill="#fff" stroke="${T('status-under')}" stroke-width="2"/>`;
+  function svg({ species, coat, pct, items, toxic, label = '', compact, bare, src = FILE, petSrc = PET_FILE }) {
+    const p = Math.max(0, pct / 100), st = STATE(p), m = toxic ? 'alarm' : st, F = foodLayer(items, p, src), b = breed(species, coat);
+    const has = F.anchors.length > 0;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bare ? '0 14 640 586' : `0 14 ${compact ? 820 : 800} 592`}" role="img" aria-label="${esc(label)}">
+      <defs>${F.defs}<clipPath id="in"><path d="M60 0H580V${CY}H${CX + RX}A${RX} ${RY} 0 0 1 ${CX - RX} ${CY}H60Z"/></clipPath>
+<linearGradient id="pn-bowl" x2="1"><stop stop-color="${T('bowl-inner')}"/><stop offset="1" stop-color="${T('bowl-body')}"/></linearGradient></defs>
+      <path d="M24 562Q10 562 14 578Q18 598 38 598H602Q622 598 626 578Q630 562 616 562Z" fill="${T('wood-edge')}"/><path d="M96 432H544Q556 432 562 444L622 556Q630 574 610 574H30Q10 574 18 556L78 444Q84 432 96 432Z" fill="${T('wood-top')}" stroke="${T('wood-edge')}" stroke-width="3"/>
+      <path d="M70 482H568M46 526H410M470 526H596M92 452H300" stroke="${T('wood-grain')}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="334" cy="530" rx="206" ry="30" fill="${T('bowl-shadow')}"/>
+      ${petBody(b, m, petSrc)}
+      <path d="M92 352C96 462 190 544 320 544S544 462 548 352Z" fill="url(#pn-bowl)" stroke="${T('cobalt-dark')}" stroke-width="3"/><path d="M128 420C150 474 196 508 240 520" fill="none" stroke="${T('cobalt-highlight')}" stroke-width="11" stroke-linecap="round" opacity=".75"/>
+      <ellipse cx="${CX}" cy="${CY}" rx="228" ry="90" fill="${T('bowl-rim')}" stroke="${T('cobalt-dark')}" stroke-width="3"/><ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="${T('bowl-inner')}"/><path d="M116 352A204 72 0 0 1 524 352A204 60 0 0 0 116 352Z" fill="${T('cobalt-dark')}"/>
+      ${petPaws(b, petSrc)}
+      <g clip-path="url(#in)" class="food">${F.base}${F.out}</g>
+      <path d="M92 352A228 90 0 0 0 548 352L524 352A204 72 0 0 1 116 352Z" fill="${T('bowl-rim')}"/><path d="M116 352A204 72 0 0 0 524 352M92 352A228 90 0 0 0 548 352" fill="none" stroke="${T('cobalt-dark')}" stroke-width="3"/><path d="M150 402C190 422 240 432 290 435" fill="none" stroke="${T('surface-notes')}" stroke-width="6" stroke-linecap="round"/>
+      <g class="food">${F.spill}</g>
+      ${m === 'fit' ? (bare || compact ? star(120, 90, 20) + star(84, 150, 11) + star(528, 84, 22) + star(566, 140, 12) : star(150, 66, 17) + star(118, 104, 9) + star(500, 60, 19) + star(540, 100, 10))
+        + (bare ? '' : '<g class="steam" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".55"><path d="M176 268C156 242 196 226 176 196"/><path d="M470 262C450 236 490 220 470 190"/></g>') : ''}
+      ${bare ? '' : (has ? labels(F.anchors, compact) : '') + gauge(p, st, toxic, compact)}</svg>`;
+  }
+  window.PNScene = { icon, iconId, letter, tint, face, breed, preload, svg, short, cut, COATS, STATE, TONE, ON, T, FILE };
 }
