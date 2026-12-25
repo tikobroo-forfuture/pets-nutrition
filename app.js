@@ -169,6 +169,7 @@
     label: (S.species === 'cat' ? 'แมว' : 'สุนัข') + 'กับชามอาหารที่มีพลังงาน ' + fmt(pct) + '% ของที่ต้องการ' }; };
   function drawScene(r) { const el = $('scene'); PNScene.preload(S.species, coat()); el.innerHTML = PNScene.svg(Object.assign(sceneArgs(r), { compact: el.clientWidth < 520 })); }
   function renderCoats() {
+    $('coats').style.setProperty('--n', Math.ceil(Object.keys(PNScene.COATS[S.species]).length / 2)); // two even rows
     $('coats').innerHTML = Object.entries(PNScene.COATS[S.species]).map(([k, c]) => `<button type="button" role="radio" data-coat="${k}" aria-checked="${k === coat()}"><i>${PNScene.face(S.species, k)}</i>${c.th}</button>`).join('');
   }
   // pointing at an ingredient in the list or in the bowl highlights it in both places

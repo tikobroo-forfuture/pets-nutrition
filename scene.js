@@ -47,18 +47,22 @@
 
   // ---------- pets (assets/pets): four faces and a pair of paws per breed, all drawn to the same layout ----------
   const COATS = {
-    dog: { beagle: { th: 'บีเกิล' }, shiba: { th: 'ชิบะ' }, golden: { th: 'โกลเด้น' }, poodle: { th: 'พุดเดิ้ล' }, thai: { th: 'หมาไทย' } },
-    cat: { siam: { th: 'วิเชียรมาศ' }, orange: { th: 'ลายส้ม' }, calico: { th: 'สามสี' }, black: { th: 'สีดำ' } }
+    dog: { beagle: { th: 'บีเกิล' }, shiba: { th: 'ชิบะ' }, golden: { th: 'โกลเด้น' }, poodle: { th: 'พุดเดิ้ล' }, thai: { th: 'หมาไทย' },
+      corgi: { th: 'คอร์กี้' }, pom: { th: 'ปอม' }, chihuahua: { th: 'ชิวาวา' }, frenchie: { th: 'เฟรนช์บูล' } },
+    cat: { siam: { th: 'วิเชียรมาศ' }, orange: { th: 'ลายส้ม' }, calico: { th: 'สามสี' }, black: { th: 'สีดำ' },
+      scottish: { th: 'สกอตติช' }, persian: { th: 'เปอร์เซีย' }, tuxedo: { th: 'ทักซิโด้' }, tabby_gray: { th: 'สลิดเทา' } }
   };
   const FACE = { under: 'sad', fit: 'happy', over: 'shocked', alarm: 'alarmed' };
   const breed = (species, coat) => species + '_' + (COATS[species][coat] ? coat : Object.keys(COATS[species])[0]);
   const PET_FILE = id => 'assets/pets/' + id + '.webp';
-  const face = (species, coat) => `<img src="${PET_FILE(breed(species, coat) + '_happy')}" alt="">`;
+  // round portrait for the breed buttons (assets/breeds)
+  const face = (species, coat) => `<img src="assets/breeds/${breed(species, coat)}.webp" width="56" height="56" alt="">`;
   const kept = {}; // holds the pictures of the chosen breed so a change of face shows at once
   const preload = (species, coat) => { const b = breed(species, coat); if (!kept[b]) kept[b] = [...Object.values(FACE), 'paws'].map(f => { const i = new Image(); i.src = PET_FILE(b + '_' + f); return i; }); };
   const PET = 471; // drawn size of the 512-unit picture
-  // the bowl hides all but the tip of a cat's tail, which then looks like a stray blob, so it is cut away
-  const petBody = (b, m, src) => `${/^cat/.test(b) ? '<clipPath id="pn-tail"><path d="M0 -40H640V232H456V440H0Z"/></clipPath>' : ''}<image${/^cat/.test(b) ? ' clip-path="url(#pn-tail)"' : ''} href="${src(b + '_' + FACE[m])}" x="${320 - PET / 2}" y="-31" width="${PET}" height="${PET}"/>`;
+  // the bowl hides all but the tip of a cat's or pomeranian's tail, which then looks like a stray blob, so it is cut away
+  const TAIL = /^cat|_pom$/;
+  const petBody = (b, m, src) => `${TAIL.test(b) ? '<clipPath id="pn-tail"><path d="M0 -40H640V232H456V440H0Z"/></clipPath>' : ''}<image${TAIL.test(b) ? ' clip-path="url(#pn-tail)"' : ''} href="${src(b + '_' + FACE[m])}" x="${320 - PET / 2}" y="-31" width="${PET}" height="${PET}"/>`;
   // the two paws are one picture; each half is moved out to its own spot on the far rim
   const petPaws = (b, src) => [[0, 190], [256, 450]].map(([x, cx]) => `<svg x="${cx - 64}" y="154" width="128" height="256" viewBox="${x} 0 256 512"><image href="${src(b + '_paws')}" width="512" height="512"/></svg>`).join('');
 
