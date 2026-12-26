@@ -4,8 +4,8 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const UNIT = { g: 'ก.', mg: 'มก.', ug: 'มคก.', IU: 'IU' };
-  const GROUPS = [['all', 'ทั้งหมด'], ['meat', 'เนื้อสัตว์'], ['organ', 'เครื่องใน'], ['fish', 'ปลา'], ['egg', 'ไข่และนม'], ['grain', 'ข้าวและแป้ง'],
-    ['veg', 'ผัก'], ['fruit', 'ผลไม้'], ['oil', 'น้ำมัน'], ['supp', 'แร่ธาตุเสริม'], ['mine', 'ของฉัน'], ['warn', 'ห้ามให้']];
+  const GROUPS = [['all', 'ทั้งหมด'], ['meat', 'เนื้อสัตว์'], ['organ', 'เครื่องใน'], ['fish', 'ปลาและทะเล'], ['egg', 'ไข่และนม'], ['grain', 'ข้าวและแป้ง'], ['bean', 'ถั่วและเต้าหู้'],
+    ['veg', 'ผัก'], ['fruit', 'ผลไม้'], ['oil', 'น้ำมัน'], ['supp', 'ของเสริม'], ['mine', 'ของฉัน'], ['warn', 'ห้ามให้']];
   const NGROUP = { main: 'โปรตีนและไขมัน', min: 'แร่ธาตุ', vit: 'วิตามิน', aa: 'กรดอะมิโน' };
   const STATUS = { low: 'ขาด', near: 'เกือบพอ', ok: 'พอ', ok_partial: 'พอ*', over: 'เกิน', nodata: 'ไม่มีข้อมูล', noreq: 'ไม่มีค่ามาตรฐาน' };
   const VER = { check_against_source_pdf: 'ค่านี้ยังไม่ได้เทียบกับ PDF ต้นฉบับ', secondary_source_unodogs: 'ค่าจากแหล่งรอง ยังไม่ได้ยืนยัน',
@@ -145,7 +145,7 @@
     $('banNote').hidden = S.group !== 'warn';
     $('pick').innerHTML = list.length ? list.map(f => {
       const k = C.foodKcal(f);
-      const b = f.name_th.replace(/^[^(]*\(?/, '').replace(/\)$/, '');
+      const b = f.name_th.replace(/^[^(]*\(?/, '').replace(')', '');
       return `<li><button type="button" class="pn-icon-card${f.toxic ? ' pn-icon-card--forbidden' : ''}" style="${f.toxic ? '' : tintCss(f)}" data-add="${esc(f.id)}" title="${esc(f.name_th)}">${PNScene.icon(f)}<span class="pn-icon-card__label">${esc(PNScene.short(f))}</span>${f.toxic ? '<span class="no">ห้ามให้</span>' : ''}${b ? `<span class="pd">${esc(b)}</span>` : ''}<span class="k">${k == null ? '' : fmt(k) + ' kcal/100 ก.'}</span></button></li>`;
     }).join('') : '<li class="empty" style="padding:10px 12px">ไม่พบวัตถุดิบนี้ ลองคำอื่น หรือเพิ่มเป็นวัตถุดิบของฉันเอง</li>';
   }
@@ -178,11 +178,11 @@
     $('scene').querySelectorAll('[data-i]').forEach(e => e.classList.toggle('hot', e.dataset.i === i));
     document.querySelectorAll('#items .it').forEach(e => e.classList.toggle('hot', e.dataset.i === i));
   }
-  // full-size pictures as data URIs, fetched once when the first card is made
-  const petReady = {};
-  const hdPets = b => petReady[b] = petReady[b] || new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'assets/pets-hd/' + b + '.js'; e.onload = () => ok(window.PN_PETS_HD); e.onerror = () => { delete petReady[b]; no(e); }; document.head.append(e); });
-  let hdReady = null;
-  const hdIcons = () => hdReady = hdReady || new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'assets/icons-hd.js'; e.onload = () => ok(window.PN_ICONS_HD); e.onerror = () => { hdReady = null; no(e); }; document.head.append(e); });
+  // full-size pictures as data URIs, fetched when a card needs them: one file per breed, one per kind of food
+  const hdReady = {};
+  const hdLoad = file => hdReady[file] = hdReady[file] || new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'assets/' + file + '.js'; e.onload = ok; e.onerror = () => { delete hdReady[file]; no(e); }; document.head.append(e); });
+  const hdPets = b => hdLoad('pets-hd/' + b).then(() => window.PN_PETS_HD);
+  const hdIcons = foods => Promise.all([...new Set(foods.map(PNScene.iconId).filter(Boolean).map(PNScene.hdFile))].map(t => hdLoad('icons-hd/' + t))).then(() => window.PN_ICONS_HD || {});
   let cardUrl = null;
   async function makeCard() {
     const r = last || compute(), a = sceneArgs(r), st = PNScene.STATE(a.pct / 100), n = { ok: 0, near: 0, low: 0, over: 0 };
@@ -190,7 +190,7 @@
     const big = r.its.filter(i => i.g > 0).sort((x, y) => y.g - x.g), sp = S.species === 'cat' ? 'แมว' : 'หมา', key = a.toxic ? 'over' : st, T = PNScene.T;
     $('cardMsg').textContent = 'กำลังวาดการ์ด'; $('cardImg').removeAttribute('src'); $('cardSave').removeAttribute('href'); $('cardShare').hidden = true; $('card').showModal();
     try {
-      const [hd, pets] = await Promise.all([hdIcons(), hdPets(PNScene.breed(S.species, coat()))]);
+      const [hd, pets] = await Promise.all([hdIcons(r.its.map(i => i.food)), hdPets(PNScene.breed(S.species, coat()))]);
       const blob = await PNShare({ title: 'ชามของ' + (S.name && S.name.trim() ? ' ' + S.name.trim() : 'น้อง' + sp), sub: sp + ' ' + C.STATES[S.species][S.state].th.replace(/\s*\(.*/, '') + ' ' + fmt(r.a.bw) + ' กก.',
         badge: a.toxic ? 'มีของห้ามให้' : { under: 'ยังขาด ', fit: 'พอดี ', over: 'เกินไป ' }[st] + Math.round(a.pct) + '%', tone: PNScene.TONE[key], toneInk: PNScene.ON[key],
         scene: PNScene.svg(Object.assign(a, { bare: true, src: id => hd[id], petSrc: id => pets[id] })), items: big.slice(0, 6).map(i => ({ icon: hd[PNScene.iconId(i.food)], letter: PNScene.letter(i.food), tint: PNScene.tint(i.food), text: PNScene.cut(PNScene.short(i.food), 14) + ' ' + fmt(Math.round(i.g)) + ' ก.' })),

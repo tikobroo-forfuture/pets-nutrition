@@ -10,6 +10,9 @@
   // foods drawn in a dish, scoop or bottle are cropped so the bowl shows only the food
   const DROP = [22, 'M172 148C182 168 197 184 196 200C194 216 184 223 173 223C160 223 151 214 150 200C150 184 164 170 172 148Z', 173, 188, 46];
   const POWDER = [44, 'M39 124C56 112 74 90 87 88C102 92 116 112 135 124C130 140 108 146 87 146C64 146 44 138 39 124Z', 87, 118, 96];
+  const GRAIN = [84, 'M44 112C52 84 88 46 128 44C168 46 206 84 212 114C200 136 165 146 128 146C90 146 54 134 44 112Z', 128, 95, 168];
+  const MILK = [54, 'M88 128C100 120 156 120 168 128C176 150 172 178 160 190C146 198 110 198 96 190C84 178 80 150 88 128Z', 128, 159, 92]; // the milk inside the glass
+  const WHITE = [58, 'M72 112C84 96 172 96 184 112C184 132 160 142 128 142C96 142 72 132 72 112Z', 128, 119, 114]; // the egg white inside the shell
   const ICONS = {
     chicken_breast: ['cat-poultry', 82], grilled_chicken_breast: ['cat-poultry', 80], raw_chicken_breast: ['cat-poultry', 78], chicken_thigh: ['cat-poultry', 80], raw_chicken_thigh: ['cat-poultry', 78],
     roast_chicken: ['cat-poultry', 74], minced_chicken: ['cat-poultry', 78], duck: ['cat-poultry', 80], raw_duck: ['cat-poultry', 78],
@@ -28,11 +31,49 @@
     fish_oil: ['cat-oil', ...DROP], soybean_oil: ['cat-oil', ...DROP], corn_oil: ['cat-oil', ...DROP], safflower_oil: ['cat-oil', ...DROP], coconut_oil: ['cat-oil', ...DROP], cod_liver_oil: ['cat-oil', ...DROP],
     calcium_mineral: ['cat-mineral', ...POWDER], eggshell_powder: ['cat-mineral', ...POWDER],
     forbidden_garlic: ['forbidden', 60], forbidden_chocolate: ['forbidden', 72], forbidden_grapes: ['forbidden', 68], forbidden_onion: ['forbidden', 66], forbidden_raisins: ['forbidden', 66],
-    forbidden_macadamia: ['forbidden', 66], forbidden_coffee_tea: ['forbidden', 60], forbidden_xylitol: ['forbidden', 72], forbidden_alcohol: ['forbidden', 64], forbidden_raw_dough: ['forbidden', 70]
+    forbidden_macadamia: ['forbidden', 66], forbidden_coffee_tea: ['forbidden', 60], forbidden_xylitol: ['forbidden', 72], forbidden_alcohol: ['forbidden', 64], forbidden_raw_dough: ['forbidden', 70],
+    minced_turkey: ['cat-poultry', 78], turkey_breast: ['cat-poultry', 78], chicken_drumstick: ['cat-poultry', 78], chicken_wing: ['cat-poultry', 78], chicken_tenderloin: ['cat-poultry', 78], quail: ['cat-poultry', 78], goose: ['cat-poultry', 78],
+    ostrich: ['cat-poultry', 78],
+    pork_tenderloin: ['cat-meat', 78], raw_pork_tenderloin: ['cat-meat', 78], pork_shoulder: ['cat-meat', 78], beef_roast: ['cat-meat', 78], raw_beef: ['cat-meat', 78], beef_flank: ['cat-meat', 78], minced_lamb: ['cat-meat', 78],
+    goat: ['cat-meat', 78], buffalo: ['cat-meat', 78], venison: ['cat-meat', 78], rabbit: ['cat-meat', 78], wild_boar: ['cat-meat', 78],
+    cooked_chicken_liver: ['cat-organ', 74], raw_chicken_heart: ['cat-organ', 74], raw_gizzard: ['cat-organ', 74], chicken_feet: ['cat-organ', 74], chicken_neck: ['cat-organ', 74], pork_heart: ['cat-organ', 74], pork_kidney: ['cat-organ', 74],
+    duck_liver: ['cat-organ', 74], beef_heart: ['cat-organ', 74], beef_kidney: ['cat-organ', 74], beef_tripe: ['cat-organ', 74], beef_tongue: ['cat-organ', 74], beef_lung: ['cat-organ', 74], beef_spleen: ['cat-organ', 74],
+    pork_stomach: ['cat-organ', 74], pork_tongue: ['cat-organ', 74], pork_lung: ['cat-organ', 74], pork_spleen: ['cat-organ', 74],
+    raw_shrimp: ['cat-fish-warm', 76], crab: ['cat-fish-warm', 76], trout: ['cat-fish-warm', 76], cooked_tuna: ['cat-fish-warm', 76], yellowtail: ['cat-fish-warm', 76], bonito_flakes: ['cat-fish-warm', 76], octopus: ['cat-fish-warm', 76],
+    scallop: ['cat-fish-warm', 76], snapper: ['cat-fish-warm', 76],
+    sea_bass: ['cat-fish-cool', 80], squid: ['cat-fish-cool', 80], grouper: ['cat-fish-cool', 80], cod: ['cat-fish-cool', 80], flounder: ['cat-fish-cool', 80], herring: ['cat-fish-cool', 96], mullet: ['cat-fish-cool', 96],
+    milkfish: ['cat-fish-cool', 96], carp: ['cat-fish-cool', 80], saury: ['cat-fish-cool', 100], spanish_mackerel: ['cat-fish-cool', 80], pomfret: ['cat-fish-cool', 80], raw_catfish: ['cat-fish-cool', 80], whitebait: ['cat-fish-cool', 80],
+    dried_anchovy: ['cat-fish-cool', 80], mussel: ['cat-fish-cool', 80], clam: ['cat-fish-cool', 80], oyster: ['cat-fish-cool', 80],
+    quail_egg: ['cat-egg-dairy', 66], duck_egg: ['cat-egg-dairy', 66], egg_white: ['cat-egg-dairy', ...WHITE], cottage_cheese: ['cat-egg-dairy', 66], goat_milk: ['cat-egg-dairy', ...MILK], ricotta: ['cat-egg-dairy', 66], mozzarella: ['cat-egg-dairy', 66],
+    cheddar: ['cat-egg-dairy', 66], cow_milk: ['cat-egg-dairy', ...MILK], kefir: ['cat-egg-dairy', ...MILK],
+    sticky_rice: ['cat-carb', 74], black_rice: ['cat-carb', ...GRAIN], rice_noodles: ['cat-carb', 74], glass_noodles: ['cat-carb', 74], pasta: ['cat-carb', 74], quinoa: ['cat-carb', ...GRAIN], millet: ['cat-carb', ...GRAIN],
+    barley: ['cat-carb', ...GRAIN], buckwheat: ['cat-carb', ...GRAIN], couscous: ['cat-carb', ...GRAIN],
+    taro: ['cat-tuber', 68], purple_sweet_potato: ['cat-tuber', 68], yam: ['cat-tuber', 68], chestnut: ['cat-tuber', 68], firm_tofu: ['cat-tuber', 68], soft_tofu: ['cat-tuber', 68], soybeans: ['cat-tuber', 68],
+    edamame: ['cat-tuber', 68], mung_beans: ['cat-tuber', 68], adzuki_beans: ['cat-tuber', 68], kidney_beans: ['cat-tuber', 68], black_beans: ['cat-tuber', 68], chickpeas: ['cat-tuber', 68], lentils: ['cat-tuber', 68],
+    green_peas: ['cat-tuber', 68], tempeh: ['cat-tuber', 68], natto: ['cat-tuber', 68], okara: ['cat-tuber', 68], daikon: ['cat-tuber', 68], turnip: ['cat-tuber', 68], beetroot: ['cat-tuber', 68],
+    lotus_root: ['cat-tuber', 68], bamboo_shoots: ['cat-tuber', 68], shiitake: ['cat-tuber', 68], button_mushroom: ['cat-tuber', 68], enoki: ['cat-tuber', 68], king_oyster_mushroom: ['cat-tuber', 68], wood_ear: ['cat-tuber', 68],
+    red_cabbage: ['cat-tuber', 68], eggplant: ['cat-tuber', 68], ginger: ['cat-tuber', 68],
+    corn: ['cat-veg-warm', 72], baby_corn: ['cat-veg-warm', 72], butternut_squash: ['cat-veg-warm', 72],
+    tomato: ['cat-veg-carrot', 68], red_bell_pepper: ['cat-veg-carrot', 68],
+    green_beans: ['cat-veg-green', 66], yardlong_beans: ['cat-veg-green', 66], snow_peas: ['cat-veg-green', 66], cauliflower: ['cat-veg-green', 66], brussels_sprouts: ['cat-veg-green', 66], napa_cabbage: ['cat-veg-green', 66], kale: ['cat-veg-green', 66],
+    mustard_greens: ['cat-veg-green', 66], water_spinach: ['cat-veg-green', 66], malabar_spinach: ['cat-veg-green', 66], amaranth_leaves: ['cat-veg-green', 66], lettuce: ['cat-veg-green', 66], asparagus: ['cat-veg-green', 66], zucchini: ['cat-veg-green', 66],
+    winter_melon: ['cat-veg-green', 66], luffa: ['cat-veg-green', 66], bottle_gourd: ['cat-veg-green', 66], chayote: ['cat-veg-green', 66], bitter_gourd: ['cat-veg-green', 66], cucumber: ['cat-veg-green', 66], okra: ['cat-veg-green', 66],
+    bean_sprouts: ['cat-veg-green', 66], celery: ['cat-veg-green', 66], parsley: ['cat-veg-green', 66], basil: ['cat-veg-green', 66],
+    watermelon: ['cat-fruit', 68], cantaloupe: ['cat-fruit', 68], mango: ['cat-fruit', 68], pineapple: ['cat-fruit', 68], guava: ['cat-fruit', 68], pear: ['cat-fruit', 68], asian_pear: ['cat-fruit', 68],
+    peach: ['cat-fruit', 68], strawberry: ['cat-fruit', 68], blueberry: ['cat-fruit', 68], raspberry: ['cat-fruit', 68], cranberry: ['cat-fruit', 68], kiwi: ['cat-fruit', 68], orange: ['cat-fruit', 68],
+    dragon_fruit: ['cat-fruit', 68], jackfruit: ['cat-fruit', 68], persimmon: ['cat-fruit', 68], coconut_meat: ['cat-fruit', 68],
+    olive_oil: ['cat-oil', ...DROP], canola_oil: ['cat-oil', ...DROP], rice_bran_oil: ['cat-oil', ...DROP], sunflower_oil: ['cat-oil', ...DROP], sesame_oil: ['cat-oil', ...DROP], flaxseed_oil: ['cat-oil', ...DROP], perilla_oil: ['cat-oil', ...DROP],
+    salmon_oil: ['cat-oil', ...DROP], chicken_fat: ['cat-oil', ...DROP], lard: ['cat-oil', ...DROP], beef_tallow: ['cat-oil', ...DROP],
+    chia_seeds: ['cat-mineral', 46], flax_seeds: ['cat-mineral', 46], hemp_seeds: ['cat-mineral', 46], pumpkin_seeds: ['cat-mineral', 46], sunflower_seeds: ['cat-mineral', 46], sesame_seeds: ['cat-mineral', 46], wheat_germ: ['cat-mineral', 46],
+    spirulina: ['cat-mineral', 46], nori: ['cat-mineral', 46], gelatin: ['cat-mineral', ...POWDER], turmeric: ['cat-mineral', 46], salt: ['cat-mineral', ...POWDER],
+    forbidden_shallot: ['forbidden', 66], forbidden_spring_onion: ['forbidden', 66], forbidden_leek: ['forbidden', 66], forbidden_garlic_chives: ['forbidden', 66], forbidden_cocoa: ['forbidden', 66], forbidden_milk_chocolate: ['forbidden', 66]
   };
   const SPRINKLED = { 'cat-oil': 'fish_oil', 'cat-mineral': 'calcium_mineral' }; // drops and powder come from these two pictures
+  const TINY = new Set(['chia_seeds', 'flax_seeds', 'hemp_seeds', 'pumpkin_seeds', 'sunflower_seeds', 'sesame_seeds', 'wheat_germ', 'spirulina', 'nori', 'turmeric']); // sprinkled on top with their own picture
   const iconId = f => { const id = window.PN_ICONS[f.id]; return ICONS[id] ? id : null; };
-  const tint = f => { const id = iconId(f), t = f.toxic ? 'forbidden' : id ? ICONS[id][0] : 'cat-mineral'; return { bg: T(t + '-bg'), border: T(t + '-border') }; };
+  const GROUP_TINT = { meat: 'cat-meat', organ: 'cat-organ', fish: 'cat-fish-cool', egg: 'cat-egg-dairy', grain: 'cat-carb', bean: 'cat-tuber', veg: 'cat-veg-green', fruit: 'cat-fruit', oil: 'cat-oil' }; // foods without a picture yet
+  const tint = f => { const id = iconId(f), t = f.toxic ? 'forbidden' : id ? ICONS[id][0] : GROUP_TINT[f.group] || 'cat-mineral'; return { bg: T(t + '-bg'), border: T(t + '-border') }; };
+  const hdFile = id => ICONS[id][0]; // assets/icons-hd/<card tint>.js holds the data URIs of all pictures with that tint
   const FILE = id => 'assets/icons/webp/' + id + '.webp';
   const letter = f => (f.name_th.match(/[ก-ฮa-z0-9]/i) || ['?'])[0];
   const icon = f => { const id = iconId(f); return id ? `<img class="pn-icon-card__img" src="${FILE(id)}" width="64" height="64" alt="" loading="lazy">` : `<span class="pn-icon-card__img ltr" aria-hidden="true">${esc(letter(f))}</span>`; };
@@ -41,7 +82,7 @@
     const id = iconId(f), t = tint(f);
     if (!id) return `<circle r="21" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/><text y="8" text-anchor="middle" font-size="24" font-weight="700" fill="${NAVY}">${esc(letter(f))}</text>`;
     const [, w, clip, cx = 128, cy = 128, cw = 200] = ICONS[id], z = w / cw;
-    return `${clip ? `<clipPath id="k${i}"><path d="${clip}"/></clipPath>` : ''}<g transform="scale(${z.toFixed(3)}) translate(${-cx} ${-cy})"><image href="${src(SPRINKLED[ICONS[id][0]] || id)}" width="256" height="256"${clip ? ` clip-path="url(#k${i})"` : ''}/></g>`;
+    return `${clip ? `<clipPath id="k${i}"><path d="${clip}"/></clipPath>` : ''}<g transform="scale(${z.toFixed(3)}) translate(${-cx} ${-cy})"><image href="${src(TINY.has(id) ? id : SPRINKLED[ICONS[id][0]] || id)}" width="256" height="256"${clip ? ` clip-path="url(#k${i})"` : ''}/></g>`;
   };
   const short = f => f.name_th.replace(/\s*\(.*/, '');
 
@@ -144,5 +185,5 @@
         + (bare ? '' : '<g class="steam" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".55"><path d="M176 268C156 242 196 226 176 196"/><path d="M470 262C450 236 490 220 470 190"/></g>') : ''}
       ${bare ? '' : (has ? labels(F.anchors, compact) : '') + gauge(p, st, toxic, compact)}</svg>`;
   }
-  window.PNScene = { icon, iconId, letter, tint, face, breed, preload, svg, short, cut, COATS, STATE, TONE, ON, T, FILE };
+  window.PNScene = { icon, iconId, letter, tint, face, breed, preload, svg, short, cut, COATS, STATE, TONE, ON, T, FILE, hdFile };
 }
